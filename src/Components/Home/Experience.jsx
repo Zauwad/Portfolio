@@ -32,7 +32,7 @@ export default function Experience() {
           eyebrow="Trajectory"
           title="Building,"
           muted="in chapters."
-          body="Client work, product engineering, and core architectural milestones — shipped end-to-end."
+          body="Professional software engineering and production milestones shipped end-to-end."
         />
 
         <div ref={containerRef} className="relative mt-12">
@@ -71,7 +71,7 @@ export default function Experience() {
                 {/* Milestone Content Card */}
                 <div className="pl-7 md:pl-0 md:col-span-9">
                   <div className="rounded-xl border border-border/80 bg-elev1 p-5 md:p-7 transition-all duration-500 hover:border-border-hi hover:bg-elev2 hover:shadow-xl">
-                    <div className="mb-3 md:mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-border/60 pb-3">
+                    <div className="mb-3 md:mb-4 border-b border-border/60 pb-3">
                       <h3
                         className="h3-card font-serif text-fg transition-colors"
                         style={{ fontSize: "clamp(18px, 1.8vw, 26px)" }}
@@ -81,9 +81,6 @@ export default function Experience() {
                           · {item.org}
                         </span>
                       </h3>
-                      <span className="mono-label text-[10px] text-accent/80">
-                        Chapter {String(i + 1).padStart(2, "0")}
-                      </span>
                     </div>
 
                     <ul className="space-y-2 md:space-y-2.5 body-m">

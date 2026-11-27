@@ -2,8 +2,8 @@ export const projects = [
   {
     id: 1,
     title: "PettyCash",
-    subtitle: "Hackathon 2nd place · Multi-tenant OMS",
-    desc: "Internal hackathon second place winner. A multi-tenant operations management system designed to support A Maze Venture, mYnt Connect, and Braincount. The platform streamlines petty cash requisition, manager approval, and financial disbursement workflows, ensuring strict tenant isolation while maintaining seamless cross-company collaboration.",
+    subtitle: "Internal finance & approval system",
+    desc: "Financial operations platform built for 3 sister companies. Automates expense claims, manager approvals, and digital payout receipts while keeping each company's financial records strictly separated.",
     link: "http://20.219.32.255",
     repo: "https://github.com/Zauwad/PettyCash",
     role: "Full-stack",
@@ -16,69 +16,69 @@ export const projects = [
     ],
     stack: ["React", "Django REST", "JWT", "SQLite", "Docker", "Azure VM", "GSAP"],
     difficulty:
-      "Architecting row-level multi-tenancy on a shared SQLite database while keeping the auth + query layer strictly isolated between three sister companies.",
+      "Keeping financial records and approvals strictly separated across three sister companies on a shared database.",
     futurePlan:
-      "Add per-company analytics dashboards, scheduled export jobs, and a webhooks layer for ERP integration.",
+      "Company spending analytics, automated Excel exports, and accounting software webhooks.",
     architecture: {
-      category: "Multi-Tenant Enterprise Operations System",
+      category: "Multi-Tenant Business Operations System",
       highlights: [
         {
-          title: "Row-Level Multi-Tenancy Middleware",
+          title: "Multi-Company Privacy Shield",
           description:
-            "Custom Django middleware inspects JWT claims and dynamically scopes all ORM querysets by company context. Employees and accountants only see vouchers originating within their assigned corporate silo, preventing cross-tenant data leaks.",
+            "Custom security rules ensure employees and managers only see expense records belonging to their own company, preventing confidential financial leaks.",
         },
         {
-          title: "5-Stage Approval Finite State Machine",
+          title: "5-Step Approval State Machine",
           description:
-            "Implemented using django-fsm: Draft → Submitted → Dept Head Approved → Accounts Verified → Disbursed. State transitions are atomic, validated against caller roles, and automatically rolled back on validation error.",
+            "Strict step-by-step workflow: Draft → Submitted → Department Head Approved → Accounts Verified → Paid. Prevents skipped reviews or unapproved payouts.",
         },
         {
-          title: "Out-of-Office (OOO) Dynamic Delegation",
+          title: "Out-of-Office Backup Approvers",
           description:
-            "Built an automated delegation fallback matrix. When department heads enable OOO status, voucher approval authority dynamically transfers to their pre-assigned proxy without stalling pending financial approvals.",
+            "When department heads are on leave, approval requests automatically reroute to assigned deputies so urgent company payouts never stall.",
         },
         {
-          title: "Thread-Based Asynchronous PDF Generation",
+          title: "Instant Digital Receipt Generation",
           description:
-            "Disbursement vouchers and accounting receipts are generated as cryptographically-verified PDFs using background worker threads, returning immediate HTTP 200 responses without blocking the client.",
+            "Vouchers and receipts are compiled as downloadable PDFs in the background, keeping the app fast and responsive.",
         },
         {
-          title: "Azure Cloud Production Infrastructure",
+          title: "Cloud Production Hosting",
           description:
-            "Dockerized deployment hosted on an Azure Virtual Machine (20.219.32.255) behind Nginx reverse proxy with volume persistence and health monitoring.",
+            "Containerized deployment running on a dedicated Azure Virtual Machine behind an Nginx web server with automatic health monitoring.",
         },
       ],
       stackLayers: [
-        { layer: "Frontend Layer", tech: "React 19, Tailwind CSS v4, DaisyUI, Zustand 5, TanStack Query v5, Recharts, GSAP" },
-        { layer: "API & Business Logic", tech: "Django 4.2 LTS, Django REST Framework 3.14, django-fsm state machine" },
-        { layer: "Multi-Tenancy & Auth", tech: "Custom tenant isolation middleware, stateless JWT, granular RBAC" },
-        { layer: "Data & Persistence", tech: "Relational schema with company_id indexing, row-level security constraints" },
-        { layer: "Cloud & DevOps", tech: "Docker, Nginx Reverse Proxy, Azure VM (20.219.32.255)" },
+        { layer: "User Interface", tech: "React 19, Tailwind CSS v4, DaisyUI, Zustand 5, TanStack Query v5, GSAP" },
+        { layer: "Backend API", tech: "Django 4.2 LTS, Django REST Framework, atomic workflow state machine" },
+        { layer: "Security & Access", tech: "Company tenant isolation, stateless JWT authentication, role permissions" },
+        { layer: "Data Storage", tech: "Relational database with company-level indexing and isolation" },
+        { layer: "Cloud Hosting", tech: "Docker, Nginx Reverse Proxy, Microsoft Azure VM" },
       ],
     },
     buildNotes: [
       {
-        title: "Resolving SQLite Concurrency Locks under Multi-Tenant Loads",
+        title: "Database Concurrency Under Multi-Company Load",
         takeaway:
-          "During concurrent stress testing across all three corporate tenants, SQLite database write locks caused intermittent HTTP 500 timeouts. Enabled Write-Ahead Logging (WAL mode) and tuned transaction isolation with atomic rollback contexts, eliminating thread contention.",
+          "During high-volume testing across all three companies, concurrent write requests caused database lock delays. Enabled Write-Ahead Logging (WAL) and tuned transaction locks to ensure instant responses.",
       },
       {
-        title: "Preventing Approval Deadlocks via Dynamic OOO Proxy Matrix",
+        title: "Preventing Approval Bottlenecks When Managers Are Away",
         takeaway:
-          "Vouchers stalled whenever department managers took unexpected leave. Engineered an automated delegation handler in Django that checks user presence flags and dynamically proxies approval authority to secondary signers with full audit trail logging.",
+          "Expense vouchers previously stalled when managers took unplanned leave. Engineered an automated delegation system that routes pending vouchers to secondary approvers with a full audit log.",
       },
       {
-        title: "Non-Blocking ReportLab PDF Generation via Worker Threads",
+        title: "Smooth PDF Receipts Without Slowing Down Users",
         takeaway:
-          "Rendering printable disbursement vouchers inside synchronous request/response loops caused noticeable client latency. Offloaded ReportLab canvas rendering and cryptographic watermark stamping to a background thread pool with client polling.",
+          "Generating PDF vouchers inside web requests caused visible page lag. Offloaded PDF compilation to background threads, giving users an immediate response while the file prepares.",
       },
     ],
   },
   {
     id: 2,
     title: "FitTrack",
-    subtitle: "Fitness platform with subscriptions",
-    desc: "A fitness management platform built with the MERN stack, designed to support seamless health tracking and community engagement. The application features distinct role-based dashboards for Admins, Trainers, and Members, facilitating streamlined operations from membership management to personalized fitness planning.",
+    subtitle: "Gym management, subscriptions & class scheduling",
+    desc: "Fitness club management platform with separate portals for managers, trainers, and gym members. Handles automated monthly membership billing and live class scheduling without double-booking.",
     link: "https://fitness-tracker-d03b6.web.app/",
     repo: "https://github.com/Zauwad/Project-12-FitTracker-client-side",
     serverRepo: "https://github.com/Zauwad/Project-12-FitTracker-server-side",
@@ -90,59 +90,59 @@ export const projects = [
     ],
     stack: ["React", "Express.js", "MongoDB", "Stripe", "Firebase Auth", "JWT", "Tailwind"],
     difficulty:
-      "Architecting granular Role-Based Access Control across three disparate dashboards while managing Stripe checkout webhooks and real-time class booking schedules.",
+      "Managing different permissions for three distinct user roles while handling live credit card subscriptions and real-time class booking limits.",
     futurePlan:
-      "Add AI-based fitness recommendations and community social progress feeds.",
+      "Automated workout recommendations and social community feeds.",
     architecture: {
-      category: "Full-Stack Fitness & Subscription Platform",
+      category: "Fitness & Subscription Platform",
       highlights: [
         {
-          title: "Tri-Tier Role-Based Access Control (RBAC)",
+          title: "Three Dedicated Portals",
           description:
-            "Strict authorization barriers across Admins (financial stats, trainer approval), Trainers (slot management, member booking tracking), and Members (custom workouts, community feed).",
+            "Tailored views for Managers (revenue metrics, trainer approvals), Trainers (client schedules, class rosters), and Members (workout logs, bookings).",
         },
         {
-          title: "Stripe Recurring Subscription Webhooks",
+          title: "Automated Subscription Payments",
           description:
-            "Integrated Stripe Checkout with automated webhook reconciliation handling subscription creation, invoice payment confirmations, and tier downgrades on cancellation.",
+            "Integrated Stripe billing to process recurring monthly memberships, payment receipts, and automatic renewals.",
         },
         {
-          title: "Atomic Booking & Concurrency Control",
+          title: "Guaranteed Zero Double-Booking",
           description:
-            "Implemented atomic decrement operations in MongoDB to eliminate race conditions when multiple members book the final seat in a trainer's limited class slot.",
+            "Live seat-counting locks ensure two members can never claim the same final class slot at the exact same moment.",
         },
       ],
       stackLayers: [
-        { layer: "Frontend Layer", tech: "React, Tailwind CSS, TanStack Query, React Hook Form, Lucide" },
-        { layer: "Backend API", tech: "Node.js, Express.js REST API with rate limiting and CORS policies" },
-        { layer: "Payments & Webhooks", tech: "Stripe SDK, customer portal session generation, webhook signing" },
-        { layer: "Auth & Security", tech: "Firebase Auth, JWT token cookies, bcrypt password hashing" },
-        { layer: "Database", tech: "MongoDB Atlas with compound index optimization on booking collections" },
+        { layer: "User Interface", tech: "React, Tailwind CSS, TanStack Query, React Hook Form, Lucide" },
+        { layer: "Backend API", tech: "Node.js, Express.js REST API with rate limiting" },
+        { layer: "Payments", tech: "Stripe Billing, Customer Portal, Webhook automation" },
+        { layer: "Security", tech: "Firebase Auth, JWT secure cookies, role authorization" },
+        { layer: "Database", tech: "MongoDB Atlas with compound index search optimization" },
       ],
     },
     buildNotes: [
       {
-        title: "Eliminating Double-Booking via Atomic MongoDB Query Operators",
+        title: "Preventing Overbooked Classes Under Rush Traffic",
         takeaway:
-          "To prevent overbooking when multiple members simultaneously reserve the final slot in a popular class, replaced standard check-and-save logic with atomic $inc updates conditioned on $gte capacity thresholds.",
+          "When popular class bookings opened, simultaneous reservations risked exceeding room capacity. Implemented atomic database counter locks to guarantee capacity is never exceeded.",
       },
       {
-        title: "Stripe Webhook Idempotency & Lifecycle Reconciliation",
+        title: "Reliable Recurring Subscription Billing",
         takeaway:
-          "Payment webhook retries occasionally duplicated subscription renewal records. Implemented an idempotency event registry tracking Stripe event IDs with time-to-live indexes to prevent replay errors.",
+          "Network retries on payment webhooks occasionally generated duplicate receipts. Built an idempotency tracking registry so each payment event is recorded exactly once.",
       },
       {
-        title: "Granular Dashboard Authorization Guards",
+        title: "Secure Role Boundaries",
         takeaway:
-          "Decoupled navigation and API endpoints into isolated role silos, verifying JWT claims server-side before serving sensitive trainer schedules or financial metrics.",
+          "Separated navigation menus and API endpoints so members, trainers, and managers can only access their authorized tools and reports.",
       },
     ],
   },
   {
     id: 3,
     title: "x-AI",
-    subtitle: "Intelligence workspace prototype",
-    desc: "Interactive workspace prototype built with Next.js 14, React Three Fiber, and custom GLSL shaders. Features real-time particle morphing, a keyboard-driven command palette, and SVG telemetry charts.",
+    subtitle: "High-speed AI intelligence workspace prototype",
+    desc: "Interactive workspace prototype exploring modern AI tools. Features a 60 FPS real-time 3D particle canvas, instant keyboard shortcuts, and responsive data charts.",
     link: "https://xai-psi.vercel.app/",
     repo: "https://github.com/Zauwad/xAI-Frontend",
     role: "Frontend",
@@ -156,61 +156,56 @@ export const projects = [
     ],
     stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "React Three Fiber", "Three.js", "GLSL"],
     difficulty:
-      "Keeping a 1,500-point custom GLSL particle shader at 60 fps while morphing into a 12-node icosahedral constellation — every animation tied to scroll, pointer, or a real render metric, no chart libraries or UI kits.",
+      "Running a 1,500-point 3D interactive graphics simulation smoothly at 60 fps without slowing down the browser or user inputs.",
     futurePlan:
-      "Add a real ingestion pipeline behind the AskXai surface, replace mock data with live sources, and ship the workflow editor.",
+      "Connect live search data sources and launch the visual workflow builder.",
     architecture: {
-      category: "Interactive Intelligence Workspace Prototype",
+      category: "Interactive Workspace Prototype",
       highlights: [
         {
-          title: "Custom 1,500-Point GLSL Particle Shader",
+          title: "Smooth 60 FPS 3D Visualizer",
           description:
-            "Engineered bespoke vertex and fragment shaders in GLSL that dynamically recalculate coordinate offsets on the GPU, morphing smoothly between random star dust and a geometric icosahedron based on scroll progress.",
+            "Custom GPU-rendered graphics that smoothly morph from scattered particles into a geometric network as the user scrolls.",
         },
         {
-          title: "Keyboard-First ⌘K Command Engine",
+          title: "Keyboard-First Command Bar (⌘K)",
           description:
-            "Bespoke command palette modal featuring instant fuzzy filtering, keyboard navigation shortcuts, and route jumping with zero bundle bloat.",
+            "Quick command search palette allowing power users to find tools, switch views, and execute actions with keystrokes.",
         },
         {
-          title: "Hand-Crafted Performance Visualizations",
+          title: "Lightweight Data Charts",
           description:
-            "All telemetry widgets, sparklines, and metric cards are built with direct SVG paths and canvas calculations rather than bloated chart packages, maintaining sub-100ms first input delay.",
+            "Custom-built SVG charts that load instantly without heavy third-party graphing libraries.",
         },
       ],
       stackLayers: [
         { layer: "Framework", tech: "Next.js 14 (App Router), React Server Components, TypeScript" },
-        { layer: "Graphics & 3D", tech: "Three.js, React Three Fiber, custom GLSL shader programs" },
-        { layer: "Motion & UI", tech: "Tailwind CSS, Framer Motion springs, GSAP timeline triggers" },
-        { layer: "Edge Hosting", tech: "Vercel Edge Network with automatic static asset caching" },
+        { layer: "3D Graphics", tech: "Three.js, React Three Fiber, GPU Shader Programs" },
+        { layer: "Motion & Design", tech: "Tailwind CSS, Framer Motion springs, GSAP" },
+        { layer: "Cloud Hosting", tech: "Vercel Edge Network with fast global CDN caching" },
       ],
     },
     buildNotes: [
       {
-        title: "60 FPS GPU Execution via Typed Float32Array Buffers",
+        title: "Maintaining 60 FPS on Low-Power Devices",
         takeaway:
-          "Iterating over 1,500 Vector3 objects in JS caused garbage collector frame drops. Restructured the particle geometry as raw Float32Array buffer attributes, mutating coordinates exclusively within GPU vertex shaders.",
+          "Managing 1,500 individual 3D objects in JavaScript caused occasional stutter. Restructured the particles to process directly on the graphics card (GPU), maintaining consistent 60 FPS.",
       },
       {
-        title: "Trigonometric Constellation Morphing in GLSL",
+        title: "Fast Lightweight Charts Without Heavy Libraries",
         takeaway:
-          "Formulated spherical coordinate transformation math to smoothly blend random star dust coordinates into the exact 12 vertices of an icosahedron keyed directly to window scroll progress.",
-      },
-      {
-        title: "Lightweight Telemetry Rendering without Chart Kits",
-        takeaway:
-          "Avoided the 200kB bundle cost of external chart libraries by generating dynamic SVG polyline strings and gradient fills mathematically, keeping the initial client JS bundle under budget.",
+          "Avoided adding 200kB of chart libraries by rendering lightweight SVG curves mathematically, keeping the site fast and lightweight.",
       },
     ],
   },
   {
     id: 4,
     title: "Plant Pal",
-    subtitle: "Plant care tracker",
-    desc: "Plant care tracking tool with automated watering countdowns, Firestore offline persistence, and cross-device cloud synchronization.",
+    subtitle: "Smart watering reminders & botanical care guide",
+    desc: "Plant care companion that calculates customized watering schedules based on pot size and weather. Works without internet connection and syncs across all your devices.",
     link: "https://plant-track-4558e.web.app/",
     repo: "https://github.com/Zauwad/Project-10-Plant-Care-Tracker",
-    role: "Frontend · Backend",
+    role: "Full-stack",
     images: [
       "/assets/Plant-Track.png",
       "/assets/Plant-Track2.png",
@@ -218,44 +213,44 @@ export const projects = [
     ],
     stack: ["React", "Firebase", "Tailwind", "MongoDB"],
     difficulty:
-      "Wiring reliable CRUD with cloud sync while keeping the UI fast on low-end devices.",
+      "Allowing users to view and log plant care offline, then synchronizing changes smoothly once internet reconnects.",
     futurePlan:
-      "Introduce IoT integration for live soil moisture tracking and watering automation.",
+      "Sensor integration for live soil moisture detection and automated alerts.",
     architecture: {
-      category: "Personal Utility & Cloud Sync Platform",
+      category: "Everyday Utility & Cloud Sync App",
       highlights: [
         {
-          title: "Real-Time Cloud Synchronization",
-          description: "Utilizes Firebase Firestore real-time snapshot listeners for instant synchronization across mobile and desktop browser clients.",
+          title: "Offline-First Reliability",
+          description: "Local storage caching allows gardeners to check care schedules and log waterings even in basements with no cellular signal.",
         },
         {
-          title: "Care Scheduling & Notification Trigger",
-          description: "Calculates dynamic watering intervals based on plant species characteristics, seasonal humidity, and user-recorded soil conditions.",
+          title: "Smart Watering Calculations",
+          description: "Calculates realistic watering intervals based on plant variety, pot diameter, and seasonal humidity.",
         },
       ],
       stackLayers: [
-        { layer: "Frontend", tech: "React 18, Tailwind CSS, Lucide Icons, Date-fns" },
-        { layer: "Backend & Persistence", tech: "Firebase Firestore, Firebase Auth, Express.js" },
+        { layer: "User Interface", tech: "React 18, Tailwind CSS, Lucide Icons, Date-fns" },
+        { layer: "Backend & Cloud", tech: "Firebase Firestore, Firebase Auth, Express.js" },
       ],
     },
     buildNotes: [
       {
-        title: "Offline Firestore Snapshot Caching",
+        title: "Offline Logging That Never Loses Data",
         takeaway:
-          "Enabled IndexedDB offline persistence so urban gardeners can view care schedules and log waterings even in basements without cellular reception, syncing automatically upon reconnection.",
+          "Enabled local database persistence so plant logs save immediately on the device and sync up to the cloud as soon as an internet connection is detected.",
       },
       {
-        title: "Dynamic Interval Calculations by Pot Size & Soil Type",
+        title: "Custom Schedules by Pot Size & Soil",
         takeaway:
-          "Wrote custom scheduling algorithms that adjust watering countdowns based on pot diameter and seasonal humidity rather than static calendar timers.",
+          "Created scheduling calculations that tailor care countdowns to actual pot size and seasonal temperatures rather than rigid, static calendar dates.",
       },
     ],
   },
   {
     id: 5,
     title: "DocTalk BD",
-    subtitle: "Healthcare consultations, simplified",
-    desc: "A responsive healthcare platform connecting patients with doctors for quick online consultations. Secure authentication, appointment scheduling, and a clean medical UI that doesn't get in the way.",
+    subtitle: "Doctor consultations & appointment booking",
+    desc: "Telehealth consultation platform connecting patients with certified medical professionals. Features online doctor availability, appointment scheduling, and private health notes.",
     link: "https://doc-talk-bd-by-zawad.netlify.app/home",
     repo: "https://github.com/Zauwad/Project-6-Hospital-Website",
     serverRepo: "https://github.com/Zauwad/Project-6-Hospital-Website-server-side",
@@ -267,47 +262,42 @@ export const projects = [
     ],
     stack: ["React", "Firebase", "Express", "Tailwind"],
     difficulty:
-      "Implementing secure user authentication and managing dynamic appointment scheduling.",
-    futurePlan: "Add video consultation features and an AI symptom checker.",
+      "Managing live doctor schedules to prevent appointment overlap while keeping patient records strictly private.",
+    futurePlan: "Live in-browser video calls and automated prescription summaries.",
     architecture: {
-      category: "Telehealth & Healthcare Scheduling Portal",
+      category: "Healthcare Scheduling Portal",
       highlights: [
         {
-          title: "Dynamic Slot Availability Engine",
-          description: "Queries doctor availability matrices in real time to prevent scheduling collisions and manage holiday hours.",
+          title: "Live Doctor Availability Calendar",
+          description: "Displays doctor time slots in real time, automatically reserving slots and blocking holidays to prevent scheduling conflicts.",
         },
         {
-          title: "Secure Health Profile Privacy",
-          description: "Token-authenticated patient records accessible strictly by the attending medical officer and the patient.",
+          title: "Confidential Patient Records",
+          description: "Strict security rules ensure medical notes and booking histories are accessible only by the patient and their consulting doctor.",
         },
       ],
       stackLayers: [
-        { layer: "Frontend", tech: "React, Tailwind CSS, React Router, SweetAlert2" },
-        { layer: "Backend API", tech: "Node.js, Express.js REST API with CORS headers" },
+        { layer: "User Interface", tech: "React, Tailwind CSS, React Router" },
+        { layer: "Backend API", tech: "Node.js, Express.js REST API with security headers" },
         { layer: "Database & Auth", tech: "Firebase Authentication, MongoDB database" },
       ],
     },
     buildNotes: [
       {
-        title: "Conflict-Free Multi-Doctor Booking Locks",
+        title: "Conflict-Free Appointment Booking",
         takeaway:
-          "Engineered reservation validation that factors in 15-minute consultation buffer windows and prevents double-booking across concurrent browser sessions.",
-      },
-      {
-        title: "Restricted Medical Record Boundaries",
-        takeaway:
-          "Structured MongoDB access control rules ensuring prescription histories and symptom notes are strictly isolated between the patient and the licensed attending practitioner.",
+          "Built schedule validation that includes automatic 15-minute buffer windows between consultations, preventing overbooking across doctors.",
       },
     ],
   },
   {
     id: 6,
     title: "English Janala",
-    subtitle: "Interactive English lessons",
-    desc: "Practice grammar, listening, and speaking through structured lessons and quizzes. Vocabulary tracking with progressive difficulty so learners always know where they stand.",
+    subtitle: "Interactive English learning & pronunciation",
+    desc: "Language learning platform that helps students practice grammar and pronunciation with instant audio feedback, progressive difficulty, and tracked vocabulary streaks.",
     link: "https://english-janala-by-zawad.netlify.app/",
     repo: "https://github.com/Zauwad/Project-5-English-Janala-",
-    role: "Frontend · Backend",
+    role: "Full-stack",
     images: [
       "/assets/EnglishJanala.png",
       "/assets/EnglishJanala2.png",
@@ -315,44 +305,39 @@ export const projects = [
     ],
     stack: ["React", "Firebase", "Tailwind"],
     difficulty:
-      "Designing quiz logic and progress tracking while keeping the UI smooth throughout.",
+      "Building smooth interactive quizzes with audio speech feedback that work reliably on low-bandwidth mobile devices.",
     futurePlan:
-      "Add gamification, leaderboards, and personalized lesson recommendations.",
+      "Community leaderboards, study groups, and personalized vocabulary recommendations.",
     architecture: {
-      category: "Interactive Language Education Platform",
+      category: "Education & Language App",
       highlights: [
         {
-          title: "Progressive Difficulty Engine",
-          description: "Adaptive quiz engine that elevates vocabulary difficulty based on historic user response accuracy and streak metrics.",
+          title: "Adaptive Learning Difficulty",
+          description: "Adjusts quiz difficulty based on each student's previous answers, reinforcing difficult words more frequently.",
         },
         {
-          title: "Interactive Pronunciation & Listening Modules",
-          description: "Web Speech API integration for real-time auditory pronunciation feedback and listening comprehension tests.",
+          title: "Spoken Audio Practice",
+          description: "Integrated browser speech audio so learners can listen to natural pronunciation and practice speaking aloud.",
         },
       ],
       stackLayers: [
-        { layer: "Frontend", tech: "React, Tailwind CSS, Web Speech API" },
+        { layer: "User Interface", tech: "React, Tailwind CSS, Web Speech API" },
         { layer: "Cloud Services", tech: "Firebase Auth, Firestore database" },
       ],
     },
     buildNotes: [
       {
-        title: "Spaced Repetition Error Queues",
+        title: "Reinforcing Difficult Words Automatically",
         takeaway:
-          "Implemented an adaptive quiz algorithm that caches incorrectly answered vocabulary words and re-inserts them into the active lesson deck at progressive intervals.",
-      },
-      {
-        title: "Web Speech API Audio Synthesis Management",
-        takeaway:
-          "Managed browser-native speech synthesis queues to prevent voice overlaps and memory accumulation during high-speed quiz sessions.",
+          "Created a spaced-repetition quiz algorithm that flags missed vocabulary and re-introduces those words at strategic intervals until mastered.",
       },
     ],
   },
   {
     id: 7,
     title: "NextGenBlog",
-    subtitle: "Modern full-stack blogging",
-    desc: "A user-friendly blogging platform with secure auth, real-time wishlist and commenting, and full-text search with category filtering — the whole loop from publish to discover.",
+    subtitle: "Publishing platform with instant search",
+    desc: "Modern blogging platform with creator publishing tools, instant typo-tolerant article search, bookmarks, and community commenting.",
     link: "https://blog-e084f.web.app/",
     repo: "https://github.com/Zauwad/Project-11-NextGenBlog-client-side",
     serverRepo: "https://github.com/Zauwad/Project-11-NextGenBlog-server-side",
@@ -364,42 +349,36 @@ export const projects = [
     ],
     stack: ["React", "Firebase", "MongoDB", "Express", "JWT", "Tailwind"],
     difficulty:
-      "Implementing secure token-based private routes and optimizing full-text search.",
+      "Creating fast, instant article search across large blog archives while keeping author publishing secure.",
     futurePlan:
-      "Add AI-powered content recommendations and a rich-text editor.",
+      "Article reader analytics, audio narration, and newsletter distribution.",
     architecture: {
-      category: "Content Publishing & Community Platform",
+      category: "Publishing Platform",
       highlights: [
         {
-          title: "Full-Text MongoDB Search Indexing",
-          description: "Configured compound text indexes across blog titles and bodies with weighted scoring for instant, typo-tolerant search results.",
+          title: "Instant Fast Search",
+          description: "Search finds relevant articles across titles, tags, and content instantly without lag.",
         },
         {
-          title: "JWT Token-Protected Author Portal",
-          description: "Dedicated dashboard for content creators with draft persistence, analytics on article reads, and interactive comment moderation.",
+          title: "Secure Writer Dashboard",
+          description: "Private author workspace with draft auto-saving and comment moderation tools.",
         },
       ],
       stackLayers: [
-        { layer: "Frontend", tech: "React, Tailwind CSS, TanStack Query, React Quill" },
-        { layer: "API Services", tech: "Node.js, Express.js REST API with JWT verification" },
-        { layer: "Data Layer", tech: "MongoDB with text search indexing and aggregation pipelines" },
+        { layer: "User Interface", tech: "React, Tailwind CSS, TanStack Query" },
+        { layer: "Backend API", tech: "Node.js, Express.js REST API with JWT verification" },
+        { layer: "Database", tech: "MongoDB with full-text search indexing" },
       ],
     },
     buildNotes: [
       {
-        title: "Weighted Full-Text Indexing Optimization",
+        title: "Fast Search Queries on Large Archives",
         takeaway:
-          "Tuned MongoDB compound text indexes with field weights (Title: 10, Tags: 5, Content: 1), ensuring lightning-fast search queries without requiring third-party search infrastructure.",
-      },
-      {
-        title: "HTML Sanitization & XSS Safeguards",
-        takeaway:
-          "Secured rich-text blog publishing by sanitizing markdown output via DOMPurify before rendering, blocking script injections while preserving formatting.",
+          "Configured weighted text indexes directly in MongoDB (Title: 10, Tags: 5, Content: 1), achieving sub-50ms search without requiring external search services.",
       },
     ],
   },
 ];
-
 
 export const skills = {
   frontend: [
@@ -418,27 +397,24 @@ export const skills = {
     "Python",
     "Django (DRF & Ninja)",
     "WebSockets",
-    "RAG",
-    "RBAC"
+    "REST APIs",
+    "Role-Based Security"
   ],
   data: [
-    "Redis",
     "PostgreSQL",
     "MySQL",
     "MongoDB",
+    "Redis",
     "Django ORM"
   ],
   tools: [
     "Git",
-    "Shopify",
-    "Azure",
+    "Docker",
+    "Microsoft Azure",
     "DigitalOcean",
     "Vercel",
-    "Firebase Hosting",
-    "Postman",
-    "AI-first IDEs",
-    "MCP",
-    "Spec-Driven Development"
+    "Firebase",
+    "Postman"
   ],
 };
 
@@ -446,31 +422,31 @@ export const services = [
   {
     id: "plan",
     title: "Plan",
-    subtitle: "Scope it tightly, then sequence it",
+    subtitle: "Clear scope and data structure",
     points: [
-      "Data models, API contracts, and interface boundaries",
-      "Milestone breakdown prioritized by release dependencies",
-      "Architecture risks identified before writing code",
+      "Define database schemas, security rules, and API specifications",
+      "Break milestones down into clear, measurable deliverables",
+      "Anticipate technical and user risks before writing code",
     ],
   },
   {
     id: "build",
     title: "Build",
-    subtitle: "Write it, end-to-end",
+    subtitle: "Complete end-to-end development",
     points: [
-      "Backend services, authentication, database persistence, and APIs",
-      "Frontend components wired to backend data contracts",
-      "Test coverage, structured code review, and incremental commits",
+      "Build fast, secure backend APIs and data pipelines",
+      "Create clean, responsive interfaces that feel great on phone and desktop",
+      "Write clean, maintainable code with thorough testing",
     ],
   },
   {
     id: "ship",
     title: "Ship",
-    subtitle: "Land it and keep it healthy",
+    subtitle: "Launch and ongoing reliability",
     points: [
-      "Automated deployment pipelines for staging and production",
-      "Performance, accessibility, and basic hygiene",
-      "Error monitoring, log inspection, and post-launch updates",
+      "Deploy to reliable cloud servers with automated setup",
+      "Ensure fast page load speeds and accessibility standards",
+      "Monitor error logs and provide continuous updates",
     ],
   },
 ];
@@ -482,21 +458,21 @@ export const experience = [
     org: "Amaze Venture",
     when: "Current · In Production",
     points: [
-      "Build full-stack web applications across backend services, database persistence, and frontend interfaces.",
-      "Design and optimize relational database schemas and queries.",
-      "Scope technical requirements and deliver milestone builds with stakeholders.",
-      "Document API contracts and maintain code review standards for clean handoffs.",
+      "Develop and maintain production web applications across backend services, databases, and user interfaces.",
+      "Design database structures and optimize data queries to keep systems running fast.",
+      "Collaborate directly with product stakeholders to deliver new business features on schedule.",
+      "Write clear documentation and maintain high code quality standards.",
     ],
   },
   {
     id: "cs",
     role: "Computer Science",
-    org: "ongoing",
-    when: "Foundations → ongoing",
+    org: "Academic & Practice",
+    when: "Foundations → Ongoing",
     points: [
-      "Grounded in algorithms, data structures, and software engineering fundamentals.",
-      "Study systems design, distributed data patterns, and LLM orchestration.",
-      "Focus on architectural maintainability and test coverage across all shipped projects.",
+      "Rigorous grounding in algorithms, data structures, and computer science fundamentals.",
+      "Continuous study of scalable systems design, cloud architecture, and modern web engineering.",
+      "Practical focus on building reliable, well-tested applications with real-world utility.",
     ],
   },
 ];

@@ -37,20 +37,6 @@ export default function Hero() {
 
 
       <Container size="wide" className="relative py-20 md:py-28 lg:py-36">
-        {/* Top editorial index row - calm, non-needy, museum-grade */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="mb-8 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-fg-dim md:mb-14"
-        >
-          <span className="inline-flex items-center gap-2">
-            <span>DHAKA <span className="hidden sm:inline">· BANGLADESH</span></span>
-            <span aria-hidden>·</span>
-            <span className="tabular">UTC+6</span>
-          </span>
-        </motion.div>
-
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-10 lg:gap-16">
           {/* Portrait with 3D Holographic Perspective Tilt */}
           <motion.figure
@@ -159,14 +145,7 @@ export default function Hero() {
               transition={{ duration: 0.9, ease: EASE, delay: 0.4 }}
               className="body-l mt-6 md:mt-8 max-w-[58ch] text-fg-muted leading-relaxed"
             >
-              <span className="md:hidden">
-                I build and ship products with clean code, calm interfaces, and resilient performance.
-              </span>
-              <span className="hidden md:inline">
-                Ridwanul Azim Zawad — I build, ship, and design
-                products. I care about clean code, calm interfaces, and getting
-                things into the hands of real users.
-              </span>
+              Software Engineer at A Maze Venture. I build dependable web apps and business platforms — from fast, secure backend systems to smooth user experiences.
             </motion.p>
 
             <motion.div

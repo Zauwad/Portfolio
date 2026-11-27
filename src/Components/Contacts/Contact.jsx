@@ -58,12 +58,7 @@ export default function Contacts() {
             eyebrow="Contact"
             title="Let's start a"
             muted="conversation."
-            body={
-              <>
-                <span className="md:hidden">Brief me on what you're building. Quick reply within 24h.</span>
-                <span className="hidden md:inline">A short brief on what you're building goes a long way. I usually reply within a day.</span>
-              </>
-            }
+            body="Tell me about what you're building, planning, or hiring for. I reply within 24 hours."
           />
 
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
@@ -158,12 +153,9 @@ export default function Contacts() {
               >
                 {/* Header */}
                 <div className="flex h-12 md:h-14 items-center justify-between border-b border-border px-4 md:px-5">
-                  <div className="flex items-center gap-3">
-                    <StatusPulse
-                      label="Reply within 24h"
-                      variant={status === "error" ? "error" : "live"}
-                    />
-                  </div>
+                  <span className="font-mono text-xs text-fg-muted">
+                    Reply within 24h
+                  </span>
                   <div className="flex items-center gap-2">
                     <span className="mono-label text-fg-dim text-xs">
                       submit

@@ -44,7 +44,7 @@ function StackedProjectCard({ project, index, total, isDesktop }) {
     >
       <motion.article
         style={isDesktop ? { scale, transformOrigin: "top center" } : {}}
-        className="group relative overflow-hidden rounded-2xl border border-border-hi bg-[var(--bg-elev1)] p-5 sm:p-6 md:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-shadow duration-500 hover:border-border-hi"
+        className="group relative overflow-hidden rounded-2xl border border-border-hi bg-[var(--bg-elev1)] p-5 sm:p-6 md:p-8 lg:p-9 shadow-[0_25px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-shadow duration-500 hover:border-border-hi"
       >
         {/* Dynamic depth / recession overlay as next cards stack over (desktop only) */}
         {isDesktop && (
@@ -69,71 +69,71 @@ function StackedProjectCard({ project, index, total, isDesktop }) {
           aria-hidden="true"
         />
 
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Project Editorial Information */}
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <header className="flex items-center justify-between border-b border-border pb-4">
-              <div className="flex items-center gap-3">
-                <span className="mono-data font-mono text-[12px] font-bold text-accent">
-                  PROJECT // {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="mono-micro font-mono text-[10px] text-[var(--fg-dim)]">
-                  OF {String(total).padStart(2, "0")}
-                </span>
-              </div>
-              <span className="mono-label font-mono rounded border border-border bg-[var(--bg-base)] px-2.5 py-1 text-[11px] text-[var(--fg-muted)]">
-                {project.role}
-              </span>
-            </header>
-
+          <div className="flex flex-col justify-between lg:col-span-6 h-full">
             <div>
-              <span className="mono-micro font-mono text-[11px] text-accent/80 block mb-1">
-                {project.subtitle}
-              </span>
-              <Link
-                to={`/projects/${project.id}`}
-                className="h2-section font-serif block text-fg hover:text-accent transition-colors"
-                style={{ fontSize: "clamp(28px, 2.8vw, 42px)" }}
-              >
-                {project.title}
-              </Link>
-            </div>
-
-            <p className="body-m text-[var(--fg-muted)] leading-relaxed">
-              {project.desc}
-            </p>
-
-            {project.difficulty && (
-              <div className="rounded-lg border border-border/80 bg-[var(--bg-base)] p-3.5 text-xs text-[var(--fg-muted)]">
-                <span className="mono-micro font-mono text-[10px] text-accent block mb-1">
-                  CORE CHALLENGE
+              {/* Clean project index indicator */}
+              <div className="flex items-center justify-between mb-4">
+                <span className="mono-data font-mono text-xs font-semibold text-accent tracking-wider">
+                  0{index + 1}
                 </span>
-                {project.difficulty}
               </div>
-            )}
 
-            {/* Stack Badges with SVG Icons */}
-            <div className="flex flex-wrap gap-2">
-              {project.stack.map((tech) => {
-                const iconData = getTechIcon(tech);
-                return (
-                  <span
-                    key={tech}
-                    className="mono-micro font-mono inline-flex items-center gap-1.5 rounded-md border border-border bg-[var(--bg-elev2)] px-2.5 py-1 text-[11px] text-[var(--fg)] transition-all hover:border-border-hi"
-                  >
-                    {iconData?.svg && (
-                      <span className="h-3.5 w-3.5 shrink-0 opacity-80 flex items-center justify-center [&>svg]:h-3.5 [&>svg]:w-3.5">
-                        {iconData.svg}
-                      </span>
-                    )}
-                    <span>{tech}</span>
+              {/* Title as Hero & Subtitle as Context */}
+              <div className="mb-5 md:mb-6">
+                <Link
+                  to={`/projects/${project.id}`}
+                  className="h2-section font-serif block text-fg hover:text-accent transition-colors tracking-tight"
+                  style={{ fontSize: "clamp(28px, 2.8vw, 40px)", lineHeight: 1.15 }}
+                >
+                  {project.title}
+                </Link>
+                <p className="font-sans text-sm sm:text-[15px] text-accent/90 font-medium tracking-wide mt-2">
+                  {project.subtitle}
+                </p>
+              </div>
+
+              {/* Overview Description */}
+              <p className="body-m text-[var(--fg-muted)] leading-[1.75] text-[15px] sm:text-[16px] mb-5 md:mb-6 text-pretty max-w-[52ch]">
+                {project.desc}
+              </p>
+
+              {/* Core Challenge Callout: Architectural accent border with breathing room */}
+              {project.difficulty && (
+                <div className="border-l-2 border-accent/70 pl-4 py-2.5 my-5 md:my-6 bg-accent/[0.03] rounded-r-sm">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent block">
+                    Core Challenge
                   </span>
-                );
-              })}
+                  <p className="text-[13.5px] sm:text-sm text-[var(--fg-muted)] leading-relaxed mt-1 text-pretty max-w-[50ch]">
+                    {project.difficulty}
+                  </p>
+                </div>
+              )}
+
+              {/* Stack Badges: Comfortable breathing room and clear touch targets */}
+              <div className="flex flex-wrap gap-2 md:gap-2.5 mb-6 md:mb-7">
+                {project.stack.map((tech) => {
+                  const iconData = getTechIcon(tech);
+                  return (
+                    <span
+                      key={tech}
+                      className="mono-micro font-mono inline-flex items-center gap-2 rounded border border-border/70 bg-[var(--bg-base)]/60 px-2.5 py-1 text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)] hover:border-border-hi"
+                    >
+                      {iconData?.svg && (
+                        <span className="h-3.5 w-3.5 shrink-0 opacity-75 flex items-center justify-center [&>svg]:h-3.5 [&>svg]:w-3.5">
+                          {iconData.svg}
+                        </span>
+                      )}
+                      <span>{tech}</span>
+                    </span>
+                  );
+                })}
+              </div>
             </div>
 
             {/* CTAs */}
-            <div className="flex items-center gap-4 pt-4 border-t border-border mt-2">
+            <div className="flex items-center gap-3.5 pt-5 md:pt-6 border-t border-border/70 mt-auto">
               {project.link && (
                 <PrimaryCTA
                   variant="solid"
@@ -157,8 +157,8 @@ function StackedProjectCard({ project, index, total, isDesktop }) {
           </div>
 
           {/* Right Column: 3D Holographic Tilt Card Preview */}
-          <div className="lg:col-span-6">
-            <TiltCard maxTilt={10} glare={true} className="w-full">
+          <div className="lg:col-span-6 flex items-center justify-center">
+            <TiltCard maxTilt={8} glare={true} className="w-full">
               <Link
                 to={`/projects/${project.id}`}
                 className="group/img relative block aspect-[16/10] overflow-hidden rounded-xl border border-border-hi bg-[var(--bg-base)] shadow-2xl"
@@ -167,6 +167,7 @@ function StackedProjectCard({ project, index, total, isDesktop }) {
                   src={project.images[0]}
                   alt={project.title}
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/img:scale-105"
+                  style={{ outline: "1px solid rgba(255, 255, 255, 0.08)", outlineOffset: "-1px" }}
                 />
 
                 {/* Ambient vignette and overlay info */}
@@ -174,8 +175,6 @@ function StackedProjectCard({ project, index, total, isDesktop }) {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
                   aria-hidden="true"
                 />
-
-
               </Link>
             </TiltCard>
           </div>
@@ -213,11 +212,11 @@ export default function FeaturedWork() {
             eyebrow="Featured work"
             title="A small set,"
             muted="shipped end-to-end."
-            body="A curated showcase of engineering. Explore case studies diving into architecture, technical challenges, and outcomes.  "
+            body="Selected software projects across full-stack systems, business tools, and responsive interfaces."
             className="mb-0"
           />
           <div className="flex flex-col items-start md:items-end gap-3">
-            
+
             <PrimaryCTA variant="outline" size="md" to="/projects">
               View all work
             </PrimaryCTA>
@@ -240,5 +239,3 @@ export default function FeaturedWork() {
     </section>
   );
 }
-
-

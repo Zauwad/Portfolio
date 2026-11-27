@@ -68,20 +68,20 @@ function ScrubbedBioParagraph({ lead, body }) {
 
 const ABOUT_PARAGRAPHS = [
   {
-    lead: "I build backend systems and web applications.",
-    body: "Backend-first by habit. I define data models and API contracts before touching UI layouts. Most of my work centers on database schemas, server architecture, and clean integration boundaries.",
+    lead: "Solid backend foundations.",
+    body: "I design servers and databases that stay fast, secure, and reliable under real user traffic — prioritizing data integrity and clear system boundaries.",
   },
   {
-    lead: "Frontend craft.",
-    body: "The interface is where the system meets the user. I focus on clear typography, accessible markup, and smooth transitions that reflect underlying state.",
+    lead: "Intuitive, responsive interfaces.",
+    body: "Software should feel effortless to use. I build clean screens with thoughtful typography, fast loading speeds, and smooth interactions.",
   },
   {
-    lead: "AI in development.",
-    body: "I use AI tools daily to catch edge cases, accelerate refactoring, and draft tests for unfamiliar APIs.",
+    lead: "Accelerated development.",
+    body: "I leverage modern tooling and AI assistants to quickly test edge cases, refactor code, and deliver reliable features on schedule.",
   },
   {
-    lead: "Proudest build so far.",
-    body: "PettyCash won 2nd place at an internal hackathon. An enterprise operations management platform for employee requisitions, leave management, approval workflows, team administration, delegation, notifications, and organizational analytics.",
+    lead: "Proven enterprise delivery.",
+    body: "Awarded 2nd place in an internal hackathon for PettyCash — an operations platform automating multi-company expense workflows and approvals.",
   },
 ];
 
@@ -97,7 +97,7 @@ export default function About({ showTopBorder = true }) {
           eyebrow="About"
           title="Backend first,"
           muted="frontend by love."
-          body="A short, honest read on how I think, what I care about, and how I work."
+          body="How I think, build, and deliver software that works for users and businesses."
         />
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
@@ -143,9 +143,6 @@ export default function About({ showTopBorder = true }) {
                 transition={{ duration: 0.9, ease: EASE }}
                 className="relative border border-border bg-elev1 p-5 md:p-8 rounded-xl shadow-lg"
               >
-                <span className="mono-label absolute right-5 top-5 text-fg-dim">
-                  Current Focus
-                </span>
                 <h3
                   className="h3-card text-fg"
                   style={{ fontSize: "clamp(20px, 1.6vw, 24px)" }}

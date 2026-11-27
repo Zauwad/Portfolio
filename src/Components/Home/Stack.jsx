@@ -13,25 +13,25 @@ const COLUMNS = [
     id: "frontend",
     label: "Frontend",
     icon: "◇",
-    tagline: "Calm interfaces, high performance, and fluid micro-interactions.",
+    tagline: "Fast, responsive interfaces designed for smooth user experiences.",
   },
   {
     id: "backend",
     label: "Backend",
     icon: "◆",
-    tagline: "Robust APIs, strict contracts, and row-level multi-tenancy.",
+    tagline: "Secure APIs, reliable data flow, and dependable server logic.",
   },
   {
     id: "data",
     label: "Data",
     icon: "⊡",
-    tagline: "Schemas designed for consistency, speed, and clean migrations.",
+    tagline: "Structured databases optimized for speed, safety, and scale.",
   },
   {
     id: "tools",
     label: "Tools & Ops",
     icon: "✦",
-    tagline: "Continuous delivery, cloud infrastructure, and AI-assisted workflows.",
+    tagline: "Automated deployments, cloud hosting, and disciplined testing.",
   },
 ];
 
@@ -78,12 +78,9 @@ export default function Stack({ showTopBorder = true }) {
               >
                 <div>
                   {/* Column header */}
-                  <header className="mb-4 md:mb-5 flex items-baseline justify-between border-b border-border pb-3">
-                    <span className="font-mono text-xs sm:text-[13px] text-fg-dim">
-                      {col.icon} {col.label}
-                    </span>
-                    <span className="mono-label font-mono text-fg-dim">
-                      {String(idx + 1).padStart(2, "0")}
+                  <header className="mb-4 md:mb-5 border-b border-border pb-3">
+                    <span className="font-mono text-xs sm:text-[13px] text-fg font-medium tracking-wide">
+                      {col.label}
                     </span>
                   </header>
 

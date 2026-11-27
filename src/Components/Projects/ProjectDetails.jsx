@@ -76,21 +76,8 @@ export default function ProjectDetails() {
               transition={{ duration: 1, ease: EASE }}
               className="md:col-span-7"
             >
-              <div className="flex flex-wrap items-center gap-2.5 md:gap-3">
-                <span className="mono-label rounded-sm border border-border bg-elev1 px-3 py-1.5 text-fg-muted text-xs">
-                  {String(project.id).padStart(2, "0")} · Case Study
-                </span>
-                <span className="mono-label rounded-sm border border-border bg-elev1 px-3 py-1.5 text-fg-muted text-xs">
-                  {project.role}
-                </span>
-                {project.architecture?.category && (
-                  <span className="mono-label rounded-sm border border-border bg-elev1 px-3 py-1.5 text-accent text-xs">
-                    {project.architecture.category}
-                  </span>
-                )}
-              </div>
               <h1
-                className="hero-display mt-5 md:mt-6 overflow-hidden py-1"
+                className="hero-display mt-2 md:mt-3 overflow-hidden py-1"
                 style={{ fontSize: "clamp(32px, 5.5vw, 72px)" }}
               >
                 <motion.span

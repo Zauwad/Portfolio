@@ -25,7 +25,7 @@ export default function ContactStrip() {
               transition={{ duration: 1, ease: EASE }}
             >
               <span className="mono-label mb-4 md:mb-6 inline-block text-fg-dim text-xs">
-                ✉ Get in touch
+                Get in touch
               </span>
               <h2
                 className="h2 max-w-[14ch] text-balance font-medium leading-[1.05]"
@@ -35,8 +35,7 @@ export default function ContactStrip() {
                 <span className="text-fg-muted font-serif italic">worth shipping?</span>
               </h2>
               <p className="body-l mt-4 md:mt-6 max-w-[55ch] text-fg-muted">
-                <span className="md:hidden">Have a project or idea? I read every message and reply within a day.</span>
-                <span className="hidden md:inline">Have a project, an idea, or just want to talk? I read every message and usually reply within a day.</span>
+                Have a project, role, or collaboration? I read every note and reply within 24 hours.
               </p>
             </motion.div>
           </div>

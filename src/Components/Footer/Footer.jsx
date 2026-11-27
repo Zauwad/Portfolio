@@ -61,12 +61,6 @@ export default function Footer() {
                 Full-stack web applications with Python and Node backends, relational databases, and modern frontends.
               </p>
             </div>
-
-            <div className="mt-8 flex items-center gap-3 font-mono text-[11px] text-[var(--fg-dim)]">
-              <span>✕ Available worldwide</span>
-              <span>·</span>
-              <span className="tabular">Dhaka (UTC+6)</span>
-            </div>
           </div>
 
           {/* Column 2: Explore / Sitemap (3 cols) */}
