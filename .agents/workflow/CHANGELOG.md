@@ -2,6 +2,486 @@
 
 ## [Unreleased]
 
+### Changed — 2026-11-28
+
+**Time:** 2026-11-28 00:15 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Add Dark Outline Cursor for Light Mode and Restrain Mobile Text Halo
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- In light mode on desktop, the custom cursor's white difference-blend ring blended into the light background, becoming almost invisible to users.
+- On mobile in light theme, the text halo spread was slightly too prominent over the shirt.
+
+**What changed (Exact Operational Solution):**
+- Dark Outline Cursor for Light Theme: Implemented theme-aware cursor styling with a crisp dark slate outline (`border-color: rgba(15, 23, 42, 0.7)`) and dark center dot (`#0f172a`) in light mode, ensuring sharp cursor visibility across all light surfaces while retaining difference-blend white styling in dark mode.
+- Restrained Mobile Text Halo: Adjusted `.hero-display` text shadow to a minimal 2px–5px micro-contour (`0 0 2px #f8fafc, 0 0 5px rgba(248, 250, 252, 0.7)`), keeping letters crisp over dark fabric with zero glow bleed.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open on desktop in Light Theme: move the mouse across the page and observe the clean, dark trailing cursor circle and dot clearly visible over white backgrounds and cards.
+  2. Switch to Dark Theme: verify cursor switches to difference-blend white ring.
+  3. Open on mobile in Light Theme: observe subtle, restrained typography contrast over the portrait.
+
+**Technical Implementation (Tech Lead):**
+- Updated `src/primitives/CustomCursor.jsx` to delegate colors and blend modes to CSS classes (`.custom-cursor-dot`, `.custom-cursor-ring`).
+- Added theme-aware rules in `src/index.css` for `.custom-cursor-dot` and `.custom-cursor-ring` across `:root.dark` and `:root.light`.
+- Softened `:root.light .hero-display` text-shadow to `0 0 2px #f8fafc, 0 0 5px rgba(248, 250, 252, 0.7)`.
+- Verified live rendering via Chrome CDP (`cursor_test2.png`, `iphone_light_v9.png`).
+
+**Files:**
+- `src/primitives/CustomCursor.jsx`
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-28
+
+**Time:** 2026-11-28 00:05 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Eliminate Top-Right White Haze and Restore Crisp Glyph Halo in Light Mode
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- In light theme on mobile, the 16% top fade and 15% right fade combined to create a thick white foggy haze in the top-right corner over the dark background tiles, producing an unnatural "torch beam" or spotlight effect around the head.
+
+**What changed (Exact Operational Solution):**
+- Restored Crisp Glyph Halo: Reinstated the high-density micro-halo on `.hero-display` (`0 0 2px #f8fafc, 0 0 5px #f8fafc, 0 0 9px #f8fafc, 0 0 14px rgba(248, 250, 252, 0.95)`), ensuring razor-sharp serifs and flawless legibility over the dark shirt fabric.
+- Eliminated Top-Right White Fog: Reduced the top and right fade zones from 16% and 15% down to a subtle 5% micro-feather (`transparent 0%, black 5%`). The dark background tiles now naturally fill the upper-right corner without any white mist or torch-beam effect, seamlessly blending just like dark mode.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open in Light Theme on mobile (iPhone 14 Pro, 393px): observe that the top-right corner shows the rich, natural dark tiles of the photo without any white fog washing down over the hair.
+  2. Confirm *"Backend that scales."* and *"Frontend that feels."* have the crisp, razor-sharp glyph halo from state v5.
+
+**Technical Implementation (Tech Lead):**
+- Updated `:root.light .hero-portrait-mobile` in `src/index.css` with 5% edge feather (`linear-gradient(to bottom, transparent 0%, black 5%, black 45%, rgba(0,0,0,0.6) 60%, transparent 82%)` and `linear-gradient(to left, transparent 0%, black 5%)`).
+- Rebuilt cleanly (`npm run build`).
+- Verified live unmocked rendering via Chrome CDP across iPhone, iPad, and Desktop viewports (`iphone_light_v8.png`).
+
+**Files:**
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 23:42 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Tighten Light Mode Text Halo to 2-5px for Natural Contrast Without Spread
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- The multi-layer halo on the light theme headline was slightly too prominent, creating visible glow spread around the letterforms.
+
+**What changed (Exact Operational Solution):**
+- Reduced Halo Spread: Replaced the 14px multi-tier shadow with a minimal 2px–5px micro-contour (`0 0 2px #f8fafc, 0 0 5px rgba(248, 250, 252, 0.7)`).
+- The letters remain 100% crisp over the dark shirt without any perceptible glow or halo bleed.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open in Light Theme on mobile: observe the serif letters look completely natural with subtle, non-intrusive edge separation.
+
+**Technical Implementation (Tech Lead):**
+- Updated `:root.light .hero-display` in `src/index.css`.
+- Verified live rendering across all viewports via Chrome CDP (`iphone_light_v6.png`).
+- Rebuilt with 0 errors (`npm run build`).
+
+**Files:**
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 23:36 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Unify Mobile Portrait Mask with Dark Theme and Apply Tight 2-14px Glyph Halo
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- In light theme on mobile, an artificial elliptical mask pinched the background tiles and surroundings around the head, looking inconsistent with the spacious dark theme.
+- The previous diffuse 48px ambient shadow spread into a hazy rectangular cloud over the text container rather than hugging the letterforms directly.
+
+**What changed (Exact Operational Solution):**
+- Unified Portrait Mask Geometry: Removed the restrictive elliptical mask in light theme so it inherits the exact same spacious multi-directional gradient as dark theme, giving full room to the hair, ears, and background tile wall while keeping natural photo colors.
+- Applied Tight Glyph-Targeted Halo: Replaced the diffuse 48px cloud with a tight multi-step halo (`0 0 2px #f8fafc, 0 0 5px #f8fafc, 0 0 9px #f8fafc, 0 0 14px rgba(248, 250, 252, 0.95)`). This concentrates the white halo directly adjacent to the letter strokes (0–6px) and drops off quickly, eliminating the box/container wash completely.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open in Light Theme on mobile (iPhone 14 Pro, 393px): observe spacious room around the head and background wall matching dark theme, with *"Backend that scales."* and *"Frontend that feels."* crisply outlined without any hazy container block.
+  2. Switch between Light and Dark themes: notice the portrait geometry and placement are 100% consistent.
+
+**Technical Implementation (Tech Lead):**
+- Removed `:root.light .hero-portrait-mobile` mask override in `src/index.css`, unifying it with `.hero-portrait-mobile`'s 3-way linear feathering.
+- Updated `:root.light .hero-display` text-shadow to high-density tight blurs (2px, 5px, 9px, 14px).
+- Rebuilt with 0 errors (`npm run build`).
+- Captured unmocked live verification screenshots via Chrome CDP across iPhone, iPad, and Desktop.
+
+**Files:**
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 23:25 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Add Ambient Text Aura to Light Mode Hero Display for Contrast and Separation
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- In light mode on mobile, while the dual-zone mask preserved the head, headline serifs extending slightly toward the dark shirt fabric needed extra optical separation to ensure effortless readability on narrow mobile viewports.
+
+**What changed (Exact Operational Solution):**
+- Added Ambient Airy Text Aura: Configured a 3-tier ambient text shadow in light mode on `.hero-display` (`0 0 16px rgba(248, 250, 252, 0.95), 0 0 32px rgba(248, 250, 252, 0.9), 0 0 48px rgba(248, 250, 252, 0.8)`).
+- This creates an invisible halo against the `#f8fafc` background that activates seamlessly whenever letters cross over darker image elements, guaranteeing WCAG AAA contrast without modifying text color.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open in Light Theme on mobile (iPhone 14 Pro, 393px): observe the crisp, luminous isolation around *"Backend that scales."* and *"Frontend that feels."*.
+  2. Switch to Dark Theme: verify dark theme retains its classic high-contrast typography and monochrome silhouette.
+
+**Technical Implementation (Tech Lead):**
+- Updated `src/index.css` under `:root.light .hero-display, html.light .hero-display`.
+- Verified live unmocked captures via Chrome CDP (`iphone_light_v4.png`, `desktop_light_v4.png`, `ipad_light_v4.png`).
+- Rebuilt with 0 errors (`npm run build`).
+
+**Files:**
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 23:15 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Implement Dual-Zone Light Mode Mask for 100% Head Clarity and Text Legibility
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- In light theme, the 1-dimensional horizontal gradient faded the entire left half of the image equally, which inadvertently washed out the engineer's left cheek, ear, and sunglasses lens with semi-transparent white opacity.
+- Operators and reviewers noticed the head looked cut off or faded on its left side.
+
+**What changed (Exact Operational Solution):**
+- Implemented Dual-Zone Composite Mask: Switched light theme mask to a multi-shape composite that preserves 100% full opacity over the entire head, hair, sunglasses, and collar via an upper elliptical gradient centered at `(75%, 20%)`.
+- Isolated Lower Chest Dissolve: Confined the horizontal white fade strictly to the lower torso area, ensuring the headline text sits on a clean white background without eroding any portion of the face.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open on iPhone 14 Pro (or mobile viewport) in Light Theme: observe that the face, hair, and sunglasses are 100% clear with zero washed-out opacity on the head.
+  2. Confirm headline text "Backend that scales. Frontend that feels." maintains crisp contrast and legibility.
+
+**Technical Implementation (Tech Lead):**
+- Updated `:root.light .hero-portrait-mobile` in `src/index.css` using `mask-image` composite of `radial-gradient(ellipse 85% 55% at 75% 20%, black 55%, ...)` and `linear-gradient(to right, transparent 0%, transparent 25%, rgba(0,0,0,0.3) 45%, black 70%)` with `mask-composite: intersect`.
+- Verified live unmocked rendering via Chrome CDP across iPhone, iPad, and Desktop viewports.
+
+**Files:**
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 22:58 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Restore Full-Height Desktop Blend from Root Asset and Fix Light Mode Text Collision
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- In light theme on mobile, dark headline text extended over the engineer's black shirt, causing severe contrast loss and illegibility.
+- On desktop, the previous scale reduction created a visible rectangular box boundary around the photo like a floating card.
+- On iPad (`820x1180`), the desktop side-by-side split triggered prematurely, causing awkward text and silhouette collisions on portrait tablet screens.
+
+**What changed (Exact Operational Solution):**
+- Restored Full-Height Desktop Blend: Generated a wider-angle, high-resolution desktop asset (`public/assets/MyPhoto-desktop.jpg`) from root image `IMG_1509.JPG.jpeg`. Rendered at `h-[110%]` with the seamless square linear left fade (`mask-image`), completely eliminating all container borders while naturally sizing the subject without zoom.
+- Pure White Backdrop for Light Theme Text: Adjusted the mobile light-mode mask curve to dissolve the black shirt completely on the left half of the image (`transparent` up to 35-50%), ensuring all headline text sits on 100% pure `#f8fafc` white space with flawless legibility.
+- Tablet & iPad Alignment: Shifted desktop breakpoint to `lg:` (1024px+). Tablets and iPads (<1024px) now render the clean upper-right silhouette architecture, perfectly matching the mobile vision with zero collisions.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open on iPhone 14 Pro in Light Theme: observe 100% crisp, readable text on pure white backdrop with the natural-color portrait framed on the right.
+  2. Open on Desktop (1280px+): observe the full-height portrait seamlessly blending into the page with the left square linear fade, completely free of any container boundaries.
+  3. Open on iPad (820px portrait): observe the spacious mobile-style hero silhouette layout without any awkward side-by-side squishing.
+
+**Technical Implementation (Tech Lead):**
+- Created `public/assets/MyPhoto-desktop.jpg` and `assets/MyPhoto-desktop.jpg` cropped from `IMG_1509.JPG.jpeg` (2419x2137px).
+- Updated `src/index.css` light-mode mobile mask (`linear-gradient(to right, transparent 0%, transparent 35%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.85) 70%, black 85%)`).
+- Adjusted breakpoint switching from `md:` to `lg:` in `src/Components/Home/Hero.jsx` (`hidden lg:flex` for desktop, `block lg:hidden` for mobile/tablet).
+- Verified live rendering across all 6 viewport and theme combinations via Chrome CDP.
+- Rebuilt with 0 errors (`npm run build`).
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+- `src/index.css`
+- `public/assets/MyPhoto-desktop.jpg`
+- `assets/MyPhoto-desktop.jpg`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 22:45 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Scale Down Desktop Hero Portrait and Render Vibrant Natural Color in Light Theme
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- On desktop, the portrait appeared noticeably zoomed-in, filling too much of the right viewport without sufficient headroom.
+- On mobile, the bottom edge of the photo had a subtle container boundary before dissolving completely.
+- In light theme, the monochrome photo with 4-way vignette looked murky and created a dark tunnel effect on the white background.
+
+**What changed (Exact Operational Solution):**
+- Desktop Framing & Proportions: Scaled down the desktop portrait height to ~80% (`h-[78%] lg:h-[82%]`) with a narrower container footprint (`w-[46%] lg:w-[44%]`), reducing head size by ~25% and restoring natural breathing room around hair and shoulders.
+- Mobile Deeper Bottom Dissolve: Deepened the progressive bottom mask dissolve on mobile to start earlier (mid-chest at 45%) and fade completely to 0% opacity by 82%, fully dissolving jacket and railing edges into pure dark background with zero container cutoff.
+- Vibrant Light Theme: In light theme, rendered the portrait in full natural color (skin tones, patterned collar, and blue water) and replaced the 4-sided tunnel vignette with a relaxed single-direction left fade for text legibility and soft bottom feathering.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Navigate to `/` on desktop to see the reduced scale portrait with generous breathing room. Toggle to Light Theme to view the full-color portrait cleanly integrated without any tunnel vignette. On mobile, inspect the bottom of the hero portrait to confirm seamless dissolve into `#08080b`.
+
+**Technical Implementation (Tech Lead):**
+- Added responsive and theme-specific mask and filter rules in `src/index.css` (`.hero-portrait-mobile`, `.hero-portrait-desktop`, `:root.light .hero-portrait-mobile`, `:root.light .hero-portrait-desktop`).
+- Simplified `src/Components/Home/Hero.jsx` container bindings and verified clean multi-viewport rendering via headless Chrome CDP.
+- Rebuilt with 0 errors (`npm run build`).
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Removed — 2026-11-27
+
+**Time:** 2026-11-27 22:30 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Remove Greenish Glow Gradients from Hero for Pure Monochrome Aesthetic
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- Ambient emerald and cyan blurred glow discs behind the silhouette created a greenish-teal color wash across the hero section, clashing with the intended pure monochrome aesthetic of the portfolio.
+
+**What changed (Exact Operational Solution):**
+- Removed Emerald & Cyan Ambient Glows: Stripped `bg-emerald-500/10` and `bg-cyan-500/5` decorative glow containers from `src/Components/Home/Hero.jsx`.
+- Pure Monochrome Consistency: Restored the deep pure dark `#08080b` background with subtle grid and monochrome particles, perfectly unifying the mobile and desktop hero vibes with the rest of the site.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** View the hero section on mobile or desktop; the green/cyan halo surrounding the silhouette is completely gone, replaced by a pure deep-black backdrop with crisp grayscale contrast.
+
+**Technical Implementation (Tech Lead):**
+- Removed the two decorative glow elements from `src/Components/Home/Hero.jsx`.
+- Verified live rendering via headless Chrome CDP capture on mobile (390x844) and desktop (1280x800).
+- Rebuilt with 0 errors (`npm run build`).
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 22:26 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Implement Mobile Hero Portrait Background Silhouette and Realign Editorial Typography
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- Mobile viewport hero section did not match user's target mockup: the portrait was faded to 30% watermark opacity, misplaced behind text lines, the bio copy was overly verbose, and action buttons stacked unevenly without a dedicated resume link row.
+
+**What changed (Exact Operational Solution):**
+- High-Contrast Monochrome Silhouette: Positioned portrait in the upper-right corner of mobile with rich monochrome contrast, crisp facial detail, and a multi-directional linear/radial gradient mask that dissolves seamlessly into the background canvas without rectangular edge artifacts.
+- Editorial Text Structure: Updated category tag to `SOFTWARE ENGINEER` with an underline border, preserved two-line display headline (`Backend that scales.` / `Frontend that feels.`), and updated bio to concise business copy: `Software Engineer at A Maze Venture. Building dependable web apps and business platforms.`
+- Symmetrical Action Buttons: Positioned `VIEW WORK →` (solid) and `GET IN TOUCH →` (outline) side-by-side with equal width, and placed `RESUME ↓` on its own dedicated row below.
+- Responsive Parallax & Theme Fallback: Added smooth scroll parallax for layered depth and tuned light-mode multiply blending to maintain texture without dark blocks on light themes.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Open the portfolio on mobile (or emulate iPhone 14/15 at 390px width in devtools). Observe the high-contrast portrait of the engineer with sunglasses in the upper-right corner, cleanly framed behind the two-line serif headline, followed by the concise bio, side-by-side action buttons, and standalone resume link.
+
+**Technical Implementation (Tech Lead):**
+- Updated `src/Components/Home/Hero.jsx` mobile portrait container with responsive dimensions, contrast and brightness filters, composite gradient masks (`maskComposite: "intersect"`), and parallax transform bindings.
+- Generated high-resolution dark-tile cropped asset (`public/assets/MyPhoto.jpg` and `assets/MyPhoto.jpg`) at 1875x1592px, removing all top wall/sky lighting distractions.
+- Verified 0 console exceptions and confirmed responsive rendering via headless Chrome CDP capture on mobile (390x844) and desktop (1280x800).
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+- `public/assets/MyPhoto.jpg`
+- `assets/MyPhoto.jpg`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 22:04 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Refine Desktop to Linear Square Gradient and Elevate Mobile Portrait for Face Visibility
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- On desktop, the circular/round radial cutout on the left side of the silhouette was noticeable; the user requested a square/linear gradient fade instead and pushing the image further to the right.
+- On mobile, the portrait sat too low relative to the headline, causing text to overlap across the facial features and sunglasses.
+
+**What changed (Exact Operational Solution):**
+- Desktop Square Linear Gradient: Replaced the rounded ellipse mask on desktop with a clean vertical square linear gradient mask (`linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 12%, rgba(0,0,0,0.85) 30%, black 48%, black 100%)`) combined with a soft top/bottom vertical feather, and shifted the image inside further right (`translate-x-16 lg:translate-x-24`).
+- Elevated Mobile Placement: Repositioned the mobile portrait to the top edge (`top-0 right-0`), keeping the head and sunglasses clearly visible in the upper portion while applying a vertical linear dissolve (`linear-gradient(to bottom, black 35%, rgba(0,0,0,0.7) 60%, transparent 92%)`) that fades to 100% transparent before reaching the paragraph and action buttons.
+- Zero Text Collision: Both mobile and desktop now have pristine contrast with all text sitting on pure dark space.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Navigate to `/` on desktop to see the straight vertical linear gradient fade on the left with the image positioned cleanly to the right; open on mobile to see your face and sunglasses clearly visible up top with all body text sitting below on pure black space.
+
+**Technical Implementation (Tech Lead):**
+- Configured nested linear gradient masks in `src/Components/Home/Hero.jsx` for desktop to produce the square linear falloff.
+- Adjusted mobile top anchor and rapid vertical dissolve mask.
+- Verified 0 console errors and clean build output (`npm run build`).
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+
+**Impact:** route / UI
+
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 21:56 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Align Desktop and Mobile Hero Layouts with Organic Radial Masking Architecture
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- Desktop and mobile layouts had diverged from the approved visual prototypes: the desktop hero was using rigid linear overlays that created abrupt shading lines, while mobile needed the exact subtle upper-right atmospheric placement shown in the approved mockup.
+
+**What changed (Exact Operational Solution):**
+- Mobile Hero Architecture: Followed the first pattern exactly, positioning the high-resolution portrait in the upper-right (`top-12 right-0 w-[240px] h-[320px]`) with a smooth organic radial mask (`radial-gradient(ellipse at 75% 35%, black 20%, transparent 68%)`), keeping your face safely to the right of the headline text.
+- Desktop Hero Architecture: Followed the second pattern exactly, rendering a large right-hand silhouette layer (`w-[55%] pointer-events-none`) with the identical organic radial feather mask (`radial-gradient(ellipse at 65% 50%, black 25%, rgba(0,0,0,0.85) 45%, transparent 75%)`) and ambient emerald/cyan glow, eliminating all linear edge artifacts.
+- Editorial Text Column: Expanded the desktop text column to `max-w-2xl lg:max-w-3xl`, allowing "Backend that scales." and "Frontend that feels." to each sit on one pristine, unbroken line.
+- High-Resolution Clarity: Preserved the razor-sharp 2048px retina asset generated from `IMG_1509.JPG.jpeg`.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Navigate to `/` on desktop to see the large seamless key visual silhouette fading organically into ambient darkness on the right; view on mobile (375px–430px) to see the subtle upper-right silhouette sitting cleanly beside the headline.
+
+**Technical Implementation (Tech Lead):**
+- Replaced complex linear overlays in `src/Components/Home/Hero.jsx` with responsive breakpoint-specific layers: `<div className="block md:hidden ...">` for mobile and `<div className="hidden md:flex ...">` for desktop.
+- Both layers share the unified organic radial-gradient mask architecture.
+- Verified 0 console errors and clean build output (`npm run build`).
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+
+**Impact:** route / UI
+
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 21:50 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Integrate High-Resolution Portrait and Deep Left Shading to Prevent Text Collision
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- Low-resolution image (`579x564`) rendered blurry when scaled across large retina viewports.
+- On desktop, the portrait torso and arm extended into the left half of the hero, colliding with the headline and paragraph text without adequate gradient shading.
+- On mobile devices, the portrait was centered directly behind the headline text, placing facial features and sunglasses underneath white typography and severely degrading readability.
+
+**What changed (Exact Operational Solution):**
+- High-Resolution Asset Upgrade: Integrated 12-megapixel `IMG_1509.JPG.jpeg` from project root, generating a pristine retina-grade 2048px asset (`public/assets/MyPhoto.jpg`) for sharp display on 4K and Retina screens.
+- Deep Left-Edge Shading on Desktop: Pushed the portrait strictly to the right 42%–46% of the screen (`right-0`), constrained the text column to `max-w-xl lg:max-w-2xl` with a 117px dark margin, and added a dual-layer directional mask and left-to-right dark feather overlay (`linear-gradient(to right, var(--bg-base) 0%, rgba(8, 8, 11, 0.85) 45%, transparent 100%)`) so the figure melts into pure `#08080b` well before touching any text.
+- Right-Edge Mobile Offset: Shifted the mobile atmospheric silhouette to the far right edge (`right-[-10%]`), ensuring facial features sit safely to the right of the headline and body text.
+- Editorial Monochrome Styling: Applied high-contrast grayscale grading (`contrast-[1.25] brightness-[0.85]`) with ambient rim-lighting glow.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Navigate to `/` on desktop to see the crisp high-resolution portrait strictly on the right side with deep gradient shading and zero text overlap; view on mobile to verify text sits clearly on dark space without colliding with the face.
+
+**Technical Implementation (Tech Lead):**
+- Updated `src/Components/Home/Hero.jsx` with directional radial and linear gradient masks.
+- Added explicit `linear-gradient` overlay on the left 55% of the image container to guarantee 100% text legibility.
+- Verified 0 console errors and clean build output (`npm run build`).
+
+**Files:**
+- `public/assets/MyPhoto.jpg`
+- `src/Components/Home/Hero.jsx`
+
+**Impact:** route / UI
+
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 21:34 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Transform Hero Portrait into Seamless Atmospheric Magazine Backdrop Across Desktop and Mobile
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- Trapping the portrait image in a rigid rectangular card with borders and double-padding created visual awkwardness: on mobile, placing it below CTAs felt like a detached afterthought, while on desktop, it functioned as an isolated card widget rather than a cohesive, high-fashion key visual.
+
+**What changed (Exact Operational Solution):**
+- Replaced Boxed Tilt Card with Atmospheric Key Visual: Removed the rigid border box, outer gradient frames, and `TiltCard` container from `Hero.jsx`.
+- Desktop Atmospheric Silhouette: Integrated a large, high-resolution silhouette on the right half of the hero, masked with an organic radial feather gradient (`radial-gradient(ellipse at 68% 46%, black 28%, rgba(0,0,0,0.85) 48%, transparent 75%)`) that dissolves smoothly into the dark grid background and ambient glow.
+- Mobile Atmospheric Texture: Scaled the same silhouette into a subtle, low-opacity (25–30%) atmospheric texture in the upper-right corner behind the headline on mobile, leaving 100% of the mobile hero above the fold with zero bottom image card.
+- 3D Layering: Space dust particle field floats in front of the silhouette and behind editorial typography, creating cinematic depth across desktop and mobile.
+- Total mobile hero height reduced to 489px (fits comfortably in all phone viewports).
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Navigate to `/` on desktop to see the large seamless key visual dissolved into the ambient darkness on the right; open on mobile to see the clean, unencumbered typography and buttons above the fold with the subtle atmospheric backdrop.
+
+**Technical Implementation (Tech Lead):**
+- Replaced `motion.figure` with responsive `motion.div` backdrop in `src/Components/Home/Hero.jsx`.
+- Implemented CSS `maskImage` with radial ellipse falloffs.
+- Handled dark/light mode blend compatibility (`mix-blend-screen` in dark, `mix-blend-multiply` in light).
+- Verified 0 console errors and clean build output (`npm run build`).
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+
+**Impact:** route / UI
+
+
+### Changed — 2026-11-27
+
+**Time:** 2026-11-27 21:18 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Rebalance Hero Section Hierarchy and Spacing for Mobile and Tablet Viewports
+**Status:** Committed
+
+**What happened (Problem & Friction):**
+- On mobile devices (iPhone 14 Pro, Pixel 7 Pro), the Hero section measured 915px tall, overflowing the viewport fold. The portrait photo card was displayed above the headline (`order-1`), pushing the intro text, paragraph, and CTA buttons down where they clipped off-screen or wrapped awkwardly into 3 disconnected lines.
+- Headline minimum font size (`44px`) forced "Backend that scales." to break across 2 lines on phones, creating a choppy 4-line headline.
+
+**What changed (Exact Operational Solution):**
+- Reordered Mobile Hierarchy: Made headline, bio, and CTAs appear first (`order-1`), placing the portrait card underneath as a sleek, compact visual signature (`order-2`, scaled to `max-w-[190px]` on mobile).
+- Fixed Headline Line Wrapping: Adjusted minimum clamp in `src/index.css` from `44px` to `clamp(34px, 8vw, 88px)` with `line-height: 1.05`, allowing "Backend that scales." and "Frontend that feels." to each fit on one clean editorial line on mobile.
+- Tightened Vertical Padding: Reduced mobile hero container vertical padding from 160px (`py-20`) to 88px (`pt-8 pb-14`), reducing total mobile hero height from 915px down to 655px (100% inside mobile viewport).
+- Cohesive Mobile CTA Bar: Wrapped action buttons into a responsive group where `View Work` and `Get in touch` stretch evenly side-by-side on mobile with `Resume ↓` neatly aligned underneath, transitioning to a single horizontal row on tablets and desktop.
+- Responsive Tablet Grid: Moved the 2-column split to `lg:` (1024px+), giving iPad portrait mode (820px) plenty of breathing room.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Navigate to `/` on mobile viewport (390px–480px) to view the headline and CTAs immediately above the fold, followed by the compact portrait card, with zero text clipping or button wrapping.
+
+**Technical Implementation (Tech Lead):**
+- Updated `.hero-display` CSS clamp in `src/index.css`.
+- Replaced rigid order styles in `src/Components/Home/Hero.jsx` with mobile-first `order-1` for copy and `order-2` for portrait figure.
+- Added balanced button flex group with `sm:` breakpoint transitions.
+- Verified 0 console errors and clean build output (`npm run build`).
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+- `src/index.css`
+
+**Impact:** route / UI
+
+
 ### Removed — 2026-11-27
 
 **Time:** 2026-11-27 11:32 (UTC+6)

@@ -71,9 +71,8 @@ export function CustomCursor() {
       {/* Center dot */}
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-white transition-[width,height] duration-200"
+        className="custom-cursor-dot fixed left-0 top-0 rounded-full transition-[width,height] duration-200"
         style={{
-          mixBlendMode: "difference",
           width: isPointer ? "4px" : "6px",
           height: isPointer ? "4px" : "6px",
         }}
@@ -82,12 +81,12 @@ export function CustomCursor() {
       {/* Trailing inertial ring */}
       <div
         ref={ringRef}
-        className="fixed left-0 top-0 rounded-full border border-white/60 transition-[width,height,background-color] duration-200"
+        className={`custom-cursor-ring fixed left-0 top-0 rounded-full border transition-[width,height,background-color] duration-200 ${
+          isPointer ? "is-pointer" : ""
+        }`}
         style={{
-          mixBlendMode: "difference",
           width: isPointer ? "48px" : "28px",
           height: isPointer ? "48px" : "28px",
-          backgroundColor: isPointer ? "rgba(255, 255, 255, 0.12)" : "transparent",
         }}
       />
     </div>
