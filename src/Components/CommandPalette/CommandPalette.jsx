@@ -242,8 +242,6 @@ export default function CommandPalette({ open, onClose }) {
             <div className="mono-label flex items-center justify-between border-t border-border px-4 py-2.5 text-fg-dim text-xs">
               <span className="hidden sm:inline">↑↓ navigate · ↵ run</span>
               <span className="sm:hidden">Tap to select</span>
-              <span>{filtered.length} commands</span>
-              <span>esc close</span>
             </div>
           </motion.div>
         </motion.div>

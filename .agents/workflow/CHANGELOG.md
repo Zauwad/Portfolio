@@ -4,6 +4,117 @@
 
 ### Changed — 2026-11-28
 
+**Time:** 2026-11-28 12:14 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Lock Final Light Theme Portrait Cutouts and Disable Tuner Drawer for Production
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- The light theme desktop hero portrait required precise edge dissolves and corner cutouts to cleanly match the natural color silhouette aesthetic seen on mobile without clipping into background gradients.
+- The interactive `HeroTuner` floating tool was necessary during the design phase but needed to be disabled before pushing to production so visitors see a clean interface.
+
+**What changed (Exact Operational Solution):**
+- Locked Light Theme Portrait Geometry: Applied the user's approved light mode mask and filter settings (`posX: 44%, posY: 60px, scale: 110%, opacity: 95%, contrast: 102%, brightness: 98%, cutTL: 3%, cutTR: 8%, cutBL: 25%, cutBR: 25%, fadeLeft: 26%, fadeRight: 24%, fadeTop: 13%, vignette: 95%, isGrayscale: false`) across both CSS defaults in `src/index.css` and the dual-theme defaults in `src/Components/Home/HeroTuner.jsx`.
+- Disabled Floating Tuner UI: Deactivated `<HeroTuner />` in `src/Components/Home/Hero.jsx` so the floating drawer button is completely removed from the production DOM while preserving the underlying component code for future adjustments.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open homepage on desktop in Light Theme: observe the portrait with subtle top corner cutouts (`cutTL: 3%`, `cutTR: 8%`), soft side feathering, and natural color blending smoothly into the light grid background.
+  2. Notice the bottom-right corner is clean with zero floating tuner drawer or debug pills.
+  3. Toggle theme to Dark Theme: observe the approved monochrome high-contrast portrait with its dedicated cuts and deep vignette intact.
+
+**Technical Implementation (Tech Lead):**
+- Updated `:root.light .hero-portrait-desktop` in `src/index.css` with exact multi-layer radial and linear gradients matching the approved formula.
+- Updated `DEFAULT_DUAL_SETTINGS.light` in `src/Components/Home/HeroTuner.jsx`.
+- Conditioned `<HeroTuner />` to `{false && ...}` in `src/Components/Home/Hero.jsx`.
+- Verified production build and visual output via headless browser tests.
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+- `src/Components/Home/HeroTuner.jsx`
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Added — 2026-11-28
+
+**Time:** 2026-11-28 11:48 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Split Hero Tuner Controls for Independent Dark and White Theme Configuration
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- Dark theme hero settings (position, scale, grayscale, 4-corner cuts, and edge fades) were locked in, but light theme required completely separate positioning, color treatment, and cutout values to blend cleanly into the light background.
+- Adjusting sliders previously modified a single global object, which risked overwriting the approved dark mode configuration when adjusting for light mode.
+
+**What changed (Exact Operational Solution):**
+- Dual-Theme Configuration Architecture: Separated dark and light theme settings into independent configuration records in `HeroTuner.jsx` and `Hero.jsx`.
+- Real-Time Theme Segmented Tabs: Added `🌙 Dark Theme` and `☀️ White Theme` tabs inside the floating `⚙️ Tune Hero` drawer.
+- Live Context Switching: Clicking the `☀️ White Theme` tab automatically switches the site's theme to light mode and displays light-mode sliders (with authentic color enabled by default), allowing instant real-time tuning on the actual white canvas.
+- Tab-Specific Export & Reset: "Copy Settings JSON" exports only the active theme's parameters, and reset actions apply only to the selected theme.
+- Locked Dark Baseline: Preserved the user's approved dark mode configuration (`posX: 44, posY: 60, scale: 110, contrast: 118, brightness: 90, cutTL: 13, cutTR: 14, cutBL: 26, cutBR: 26, fadeLeft: 30, fadeRight: 50, fadeTop: 16, vignette: 88, isGrayscale: true`) as the dark default and CSS baseline.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open homepage on desktop: click `⚙️ Tune Hero` in the bottom-right corner.
+  2. Notice the segmented theme switcher at the top of the drawer with `🌙 Dark Theme` and `☀️ White Theme` tabs.
+  3. Click `☀️ White Theme`: the background live-switches to light mode, and the tuner updates to control the white theme's position, scale, corner cuts, edge fades, and color mode.
+  4. Click `Copy WHITE Settings JSON` to copy the light theme configuration once satisfied.
+  5. Switch back to `🌙 Dark Theme`: the site seamlessly returns to dark mode with the locked settings intact.
+
+**Technical Implementation (Tech Lead):**
+- Updated `src/Components/Home/HeroTuner.jsx` with `DEFAULT_DUAL_SETTINGS`, segmented theme selector, theme change callbacks, and tab-scoped state updates.
+- Refactored `src/Components/Home/Hero.jsx` to observe `document.documentElement` class changes via `MutationObserver`, select the active theme configuration dynamically, and compute `dynamicMask` per theme.
+- Verified compilation and live runtime behavior across dark and light themes.
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+- `src/Components/Home/HeroTuner.jsx`
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-28
+
+**Time:** 2026-11-28 10:41 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Add Live In-Browser Hero Tuner Controls with Real-Time Mask and Position Sliders
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- Fine-tuning the desktop hero portrait position, corner cutouts, and edge dissolves through static trial-and-error code changes was slow and hindered rapid visual alignment.
+- The hero marquee ran generic repetitive buzzwords ("CRUD", "cloud sync", "dashboards") that looked like a generic template ticker rather than authentic senior software engineering capabilities.
+
+**What changed (Exact Operational Solution):**
+- Live In-Browser Hero Tuner: Added an interactive floating drawer control (`HeroTuner.jsx`) directly on the frontend UI with real-time sliders for horizontal position, vertical shift, image scale, master opacity, all 4 corner cutouts (TL, TR, BL, BR), edge fades (Left, Right, Top, Vignette), and color mode.
+- Instant Visual Feedback & State Persistence: Moving any slider updates the hero portrait in real time using dynamic multi-gradient CSS masks; settings automatically persist in `localStorage` across page refreshes.
+- One-Click Export: Includes a "Copy Settings JSON" button so tuned values can be copied directly to clipboard, plus a "Reset" button to revert to defaults.
+- Production Workflow Marquee: Replaced generic ticker words in `Hero.jsx` with authentic engineering workflows (`API Architecture ◇ Distributed Caching ◇ Multi-Tenant Systems ◇ Containerized Deploys ◇ State Orchestration ◇ Zero-Downtime CI/CD ◇ Type-Safe Contracts ◇ Background Workers ◇ Database Indexing`) running at a calm 55s luxury pace.
+- Clean Editorial Copy: Preserved all streamlined copy edits across navigation, projects, and contact forms with zero unwanted badge clutter or arrows.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:**
+  1. Open homepage on desktop: click the floating `⚙️ Tune Hero` button in the bottom-right corner.
+  2. The control studio opens: drag any slider (Position, 4-Corner Cutouts, Edge Fades, Opacity) to watch the hero portrait update live with zero lag.
+  3. Click "Copy Settings JSON" to copy the current configuration.
+
+**Technical Implementation (Tech Lead):**
+- Created `src/Components/Home/HeroTuner.jsx` with accessible range inputs, Framer Motion drawer animation, and clipboard export.
+- Integrated `HeroTuner` into `src/Components/Home/Hero.jsx` with `useMemo` dynamic mask engine and `localStorage` persistence.
+- Verified build passes cleanly (`npm run build`).
+
+**Files:**
+- `src/Components/Home/HeroTuner.jsx`
+- `src/Components/Home/Hero.jsx`
+- `src/index.css`
+
+**Impact:** route / UI
+
+### Changed — 2026-11-28
+
 **Time:** 2026-11-28 00:15 (UTC+6)
 **Author:** Antigravity agent
 **Issue:** Add Dark Outline Cursor for Light Mode and Restrain Mobile Text Halo

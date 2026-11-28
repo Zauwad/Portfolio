@@ -115,7 +115,6 @@ export default function About({ showTopBorder = true }) {
                   "Calm under pressure",
                   "Accountability",
                   "Async-first",
-                  "English · বাংলা",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -198,9 +197,6 @@ export default function About({ showTopBorder = true }) {
                 </div>
 
                 <div className="mt-6 md:mt-8 border-t border-border pt-5 md:pt-6">
-                  <span className="mono-label mb-3 block text-fg-dim">
-                    Currently
-                  </span>
                   <ul className="space-y-2 body-m">
                     <li className="flex items-center gap-3">
                       <span

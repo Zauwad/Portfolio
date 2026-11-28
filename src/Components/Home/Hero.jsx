@@ -1,9 +1,10 @@
-import { useRef } from "react";
+import { useRef, useState, useMemo, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Container } from "../../primitives/Container";
 import { PrimaryCTA } from "../../primitives/PrimaryCTA";
 import { Marquee } from "../../primitives/Marquee";
 import { ParticleField } from "../../primitives/ParticleField";
+import HeroTuner, { DEFAULT_DUAL_SETTINGS } from "./HeroTuner";
 import { EASE } from "../../lib/ease";
 
 export default function Hero() {
@@ -17,6 +18,81 @@ export default function Hero() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.1]);
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, -35]);
 
+  // Track active document theme ("dark" | "light")
+  const [currentTheme, setCurrentTheme] = useState(() => {
+    if (typeof document !== "undefined") {
+      return document.documentElement.classList.contains("light") ? "light" : "dark";
+    }
+    return "dark";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const updateTheme = () => {
+      setCurrentTheme(root.classList.contains("light") ? "light" : "dark");
+    };
+    updateTheme();
+
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Live configurable tuner state with dual-theme localStorage persistence
+  const [tunerSettings, setTunerSettings] = useState(() => {
+    try {
+      const saved = localStorage.getItem("hero_tuner_dual_settings");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          dark: { ...DEFAULT_DUAL_SETTINGS.dark, ...(parsed.dark || {}) },
+          light: { ...DEFAULT_DUAL_SETTINGS.light, ...(parsed.light || {}) },
+        };
+      }
+    } catch {
+      // fallback
+    }
+    return DEFAULT_DUAL_SETTINGS;
+  });
+
+  // Current active theme settings
+  const activeSettings = tunerSettings[currentTheme] || tunerSettings.dark || DEFAULT_DUAL_SETTINGS.dark;
+
+  // Dynamically compute the 4-corner & 4-edge mask in real time
+  const dynamicMask = useMemo(() => {
+    const { cutTL, cutTR, cutBL, cutBR, fadeLeft, fadeRight, fadeTop, vignette } = activeSettings;
+    const vigRad = vignette;
+    const vigMid = Math.max(10, vigRad * 0.7);
+    const leftMid = Math.max(10, fadeLeft * 0.6);
+    const rightStart = Math.min(95, 100 - fadeRight);
+
+    const layers = [
+      `radial-gradient(ellipse ${vigRad}% ${vigRad + 8}% at 56% 44%, black 18%, rgba(0,0,0,0.85) ${vigMid}%, transparent ${vigRad + 22}%)`,
+      `linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) ${leftMid}%, black ${fadeLeft}%, black ${rightStart}%, transparent 100%)`,
+      `linear-gradient(to bottom, transparent 0%, black ${fadeTop}%, black 86%, transparent 100%)`
+    ];
+
+    if (cutTL > 0) layers.push(`radial-gradient(circle at 0% 0%, transparent 0%, transparent ${cutTL}%, black ${cutTL + 35}%)`);
+    if (cutTR > 0) layers.push(`radial-gradient(circle at 100% 0%, transparent 0%, transparent ${cutTR}%, black ${cutTR + 35}%)`);
+    if (cutBL > 0) layers.push(`radial-gradient(circle at 0% 100%, transparent 0%, transparent ${cutBL}%, black ${cutBL + 35}%)`);
+    if (cutBR > 0) layers.push(`radial-gradient(circle at 100% 100%, transparent 0%, transparent ${cutBR}%, black ${cutBR + 35}%)`);
+
+    return layers.join(", ");
+  }, [activeSettings]);
+
+  const handleThemeChange = (newTheme) => {
+    const root = document.documentElement;
+    const isDark = newTheme === "dark";
+    root.classList.toggle("dark", isDark);
+    root.classList.toggle("light", !isDark);
+    localStorage.setItem("theme", newTheme);
+    setCurrentTheme(newTheme);
+  };
+
   return (
     <section ref={heroRef} className="relative isolate overflow-hidden border-b border-border">
       {/* Interactive 3D space dust particles */}
@@ -26,21 +102,39 @@ export default function Hero() {
       <div className="grid-bg absolute inset-0" aria-hidden />
 
       {/* ========================================================================= */}
-      {/* DESKTOP PATTERN: Square Linear Left Gradient & Full-Height Blend (≥ lg)   */}
+      {/* DESKTOP PATTERN: Cinematic Layered Portrait (≥ lg)                       */}
       {/* ========================================================================= */}
       <motion.div
-        style={{ y: portraitY }}
+        style={{
+          y: portraitY,
+          left: `${activeSettings.posX}%`,
+          width: "56%",
+        }}
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2, ease: EASE, delay: 0.1 }}
-        className="hidden lg:flex absolute right-0 top-0 bottom-0 w-[50%] xl:w-[48%] pointer-events-none overflow-hidden items-center justify-end z-0 select-none"
+        className="hidden lg:flex absolute top-0 bottom-0 pointer-events-none overflow-hidden items-center justify-center z-0 select-none"
         aria-hidden
       >
-        <div className="hero-portrait-desktop relative w-full h-full flex items-center justify-end">
+        <div
+          className="hero-portrait-desktop relative w-full h-full flex items-center justify-center"
+          style={{
+            maskImage: dynamicMask,
+            WebkitMaskImage: dynamicMask,
+            maskComposite: "intersect",
+            WebkitMaskComposite: "source-in",
+            opacity: activeSettings.opacity / 100,
+          }}
+        >
           <img
-            src="/assets/MyPhoto-desktop.jpg"
+            src="/assets/MyPhoto.jpg"
             alt=""
-            className="h-[110%] w-auto max-w-none object-cover select-none translate-x-12 xl:translate-x-16 translate-y-2"
+            className="w-auto max-w-none object-cover object-top select-none pointer-events-none"
+            style={{
+              height: `${activeSettings.scale}%`,
+              transform: `translateY(${activeSettings.posY}px)`,
+              filter: `${activeSettings.isGrayscale ? "grayscale(100%)" : "grayscale(0%)"} contrast(${activeSettings.contrast}%) brightness(${activeSettings.brightness}%)`,
+            }}
             draggable="false"
           />
         </div>
@@ -108,7 +202,7 @@ export default function Hero() {
             transition={{ duration: 0.9, ease: EASE, delay: 0.4 }}
             className="text-[14px] sm:text-base md:text-lg mt-5 sm:mt-6 md:mt-8 max-w-[34ch] sm:max-w-[48ch] text-fg-muted leading-relaxed"
           >
-            Software Engineer at A Maze Venture. Building dependable web apps and business platforms.
+            Currently at A Maze Venture. Building web products and business platforms.
           </motion.p>
 
           <motion.div
@@ -152,19 +246,37 @@ export default function Hero() {
       {/* Marquee at section bottom */}
       <Marquee
         items={[
-          "auth",
-          "payments",
-          "realtime",
-          "dashboards",
-          "subscriptions",
-          "scheduling",
-          "CRUD",
-          "cloud sync",
-          "deploys",
+          "API Architecture",
+          "Distributed Caching",
+          "Multi-Tenant Systems",
+          "Containerized Deploys",
+          "State Orchestration",
+          "Zero-Downtime CI/CD",
+          "Type-Safe Contracts",
+          "Background Workers",
+          "Database Indexing",
         ]}
         separator="◇"
-        speed={50}
+        speed={55}
       />
+
+      {/* Live Tuner Floating UI Control (Disabled for production - kept in codebase for future tuning) */}
+      {false && (
+        <HeroTuner
+          settings={tunerSettings}
+          onUpdate={setTunerSettings}
+          onReset={() => {
+            setTunerSettings(DEFAULT_DUAL_SETTINGS);
+            try {
+              localStorage.setItem("hero_tuner_dual_settings", JSON.stringify(DEFAULT_DUAL_SETTINGS));
+            } catch {
+              // ignore
+            }
+          }}
+          activeTheme={currentTheme}
+          onThemeChange={handleThemeChange}
+        />
+      )}
     </section>
   );
 }

@@ -103,7 +103,7 @@ export default function ProjectDetails() {
               <div className="flex flex-wrap items-center gap-2.5">
                 {project.link && (
                   <PrimaryCTA variant="solid" size="md" href={project.link} target="_blank" rel="noreferrer">
-                    Visit live ↗
+                    Visit live
                   </PrimaryCTA>
                 )}
                 {project.repo && (
@@ -114,7 +114,7 @@ export default function ProjectDetails() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {project.serverRepo ? "Client Repo ↗" : "Source Code ↗"}
+                    {project.serverRepo ? "Client Repo" : "Source Code"}
                   </PrimaryCTA>
                 )}
                 {project.serverRepo && (
@@ -125,13 +125,10 @@ export default function ProjectDetails() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Server Repo ↗
+                    Server Repo
                   </PrimaryCTA>
                 )}
               </div>
-              <span className="mono-data tabular text-xs text-fg-dim">
-                ✕ Shipped · Production
-              </span>
             </motion.div>
           </div>
         </Container>
@@ -420,7 +417,7 @@ export default function ProjectDetails() {
                                 target="_blank"
                                 rel="noreferrer"
                               >
-                                {project.serverRepo ? "Client Repo ↗" : "Source Code ↗"}
+                                {project.serverRepo ? "Client Repo" : "Source Code"}
                               </PrimaryCTA>
                             )}
                             {project.serverRepo && (
@@ -431,7 +428,7 @@ export default function ProjectDetails() {
                                 target="_blank"
                                 rel="noreferrer"
                               >
-                                Server Repo ↗
+                                Server Repo
                               </PrimaryCTA>
                             )}
                           </div>

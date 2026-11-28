@@ -143,7 +143,7 @@ function StackedProjectCard({ project, index, total, isDesktop }) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Visit Live ↗
+                  Visit Live
                 </PrimaryCTA>
               )}
               <PrimaryCTA

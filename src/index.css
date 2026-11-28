@@ -367,27 +367,48 @@ html.light .hero-portrait-mobile img {
 
 .hero-portrait-desktop {
   mask-image: 
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 12%, rgba(0,0,0,0.85) 30%, black 48%, black 100%),
-    linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%);
+    radial-gradient(ellipse 88% 96% at 56% 44%, black 18%, rgba(0,0,0,0.85) 62%, transparent 100%),
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 18%, black 30%, black 50%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 16%, black 86%, transparent 100%),
+    radial-gradient(circle at 0% 0%, transparent 0%, transparent 13%, black 48%),
+    radial-gradient(circle at 100% 0%, transparent 0%, transparent 14%, black 49%),
+    radial-gradient(circle at 0% 100%, transparent 0%, transparent 26%, black 61%),
+    radial-gradient(circle at 100% 100%, transparent 0%, transparent 26%, black 61%);
   -webkit-mask-image: 
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 12%, rgba(0,0,0,0.85) 30%, black 48%, black 100%),
-    linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%);
+    radial-gradient(ellipse 88% 96% at 56% 44%, black 18%, rgba(0,0,0,0.85) 62%, transparent 100%),
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 18%, black 30%, black 50%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 16%, black 86%, transparent 100%),
+    radial-gradient(circle at 0% 0%, transparent 0%, transparent 13%, black 48%),
+    radial-gradient(circle at 100% 0%, transparent 0%, transparent 14%, black 49%),
+    radial-gradient(circle at 0% 100%, transparent 0%, transparent 26%, black 61%),
+    radial-gradient(circle at 100% 100%, transparent 0%, transparent 26%, black 61%);
   mask-composite: intersect;
   -webkit-mask-composite: source-in;
 }
 
 .hero-portrait-desktop img {
-  filter: grayscale(100%) contrast(1.18) brightness(0.88);
+  filter: grayscale(100%) contrast(1.18) brightness(0.9);
 }
 
 :root.light .hero-portrait-desktop,
 html.light .hero-portrait-desktop {
+  opacity: 0.95;
   mask-image: 
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 12%, rgba(0,0,0,0.85) 35%, black 58%, black 100%),
-    linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%);
+    radial-gradient(ellipse 95% 103% at 56% 44%, black 18%, rgba(0,0,0,0.85) 66%, transparent 117%),
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 16%, black 26%, black 76%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 13%, black 86%, transparent 100%),
+    radial-gradient(circle at 0% 0%, transparent 0%, transparent 3%, black 38%),
+    radial-gradient(circle at 100% 0%, transparent 0%, transparent 8%, black 43%),
+    radial-gradient(circle at 0% 100%, transparent 0%, transparent 25%, black 60%),
+    radial-gradient(circle at 100% 100%, transparent 0%, transparent 25%, black 60%);
   -webkit-mask-image: 
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 12%, rgba(0,0,0,0.85) 35%, black 58%, black 100%),
-    linear-gradient(to bottom, transparent 0%, black 8%, black 90%, transparent 100%);
+    radial-gradient(ellipse 95% 103% at 56% 44%, black 18%, rgba(0,0,0,0.85) 66%, transparent 117%),
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 16%, black 26%, black 76%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 13%, black 86%, transparent 100%),
+    radial-gradient(circle at 0% 0%, transparent 0%, transparent 3%, black 38%),
+    radial-gradient(circle at 100% 0%, transparent 0%, transparent 8%, black 43%),
+    radial-gradient(circle at 0% 100%, transparent 0%, transparent 25%, black 60%),
+    radial-gradient(circle at 100% 100%, transparent 0%, transparent 25%, black 60%);
   mask-composite: intersect;
   -webkit-mask-composite: source-in;
 }

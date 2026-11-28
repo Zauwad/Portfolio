@@ -149,7 +149,7 @@ function ScrollProjectArticle({ project, index }) {
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
             >
-              Visit live ↗
+              Visit live
             </PrimaryCTA>
           )}
           {project.repo && (

@@ -177,21 +177,9 @@ export default function Navbar({ onOpenPalette }) {
                     {item.label}
                   </NavLink>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false);
-                    onOpenPalette?.();
-                  }}
-                  className="flex items-center justify-between border-b border-border px-2 py-3.5 text-left font-mono text-xs uppercase tracking-[0.2em] text-fg-muted hover:text-fg transition-colors"
-                >
-                  <span>Quick Search / Jump</span>
-                  <Kbd>⌘K</Kbd>
-                </button>
               </nav>
               <div className="mt-6 flex items-center justify-between gap-4">
                 <span className="mono-label text-fg-dim text-xs">
-                  Portfolio · Ridwanul
                 </span>
                 <PrimaryCTA
                   variant="outline"

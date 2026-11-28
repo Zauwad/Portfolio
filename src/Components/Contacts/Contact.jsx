@@ -153,14 +153,9 @@ export default function Contacts() {
               >
                 {/* Header */}
                 <div className="flex h-12 md:h-14 items-center justify-between border-b border-border px-4 md:px-5">
-                  <span className="font-mono text-xs text-fg-muted">
-                    Reply within 24h
-                  </span>
+
                   <div className="flex items-center gap-2">
-                    <span className="mono-label text-fg-dim text-xs">
-                      submit
-                    </span>
-                    <Kbd>↵</Kbd>
+
                   </div>
                 </div>
 
@@ -208,7 +203,7 @@ export default function Contacts() {
                       ? "✓ Message sent · thanks!"
                       : status === "error"
                       ? "✕ Failed — please try direct email"
-                      : "↩ All fields required"}
+                      : "*All fields required"}
                   </span>
                   <PrimaryCTA
                     type="submit"
