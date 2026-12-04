@@ -55,21 +55,21 @@ export default function Experience() {
                 as="li"
                 key={item.id}
                 delay={i * 0.08}
-                className="group relative grid grid-cols-1 gap-4 py-3 md:grid-cols-12 md:gap-8 md:py-4"
+                className="group relative grid grid-cols-1 gap-4 py-3 md:grid-cols-12 md:gap-5 md:py-4"
               >
                 {/* Node & Timestamp */}
-                <div className="relative flex items-start md:col-span-3">
+                <div className="relative flex items-start md:col-span-2">
                   <span
                     aria-hidden
                     className="absolute left-[7px] top-3 inline-block h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-border-hi bg-bg-base transition-all duration-500 group-hover:scale-125 group-hover:border-fg group-hover:shadow-[0_0_12px_var(--fg)] md:left-[19px]"
                   />
-                  <span className="mono-data pl-7 tabular font-mono text-xs text-fg-muted transition-colors duration-300 group-hover:text-fg md:pl-12">
+                  <span className="mono-data pl-7 tabular font-mono text-xs text-fg-muted transition-colors duration-300 group-hover:text-fg md:pl-10">
                     {item.when}
                   </span>
                 </div>
 
                 {/* Milestone Content Card */}
-                <div className="pl-7 md:pl-0 md:col-span-9">
+                <div className="pl-7 md:pl-0 md:col-span-10">
                   <div className="rounded-xl border border-border/80 bg-elev1 p-5 md:p-7 transition-all duration-500 hover:border-border-hi hover:bg-elev2 hover:shadow-xl">
                     <div className="mb-3 md:mb-4 border-b border-border/60 pb-3">
                       <h3

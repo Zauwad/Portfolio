@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useScrollPast } from "../../hooks/useScrollPast";
 import { BrandMark } from "../../primitives/BrandMark";
 import { PrimaryCTA } from "../../primitives/PrimaryCTA";
-import { Kbd } from "../../primitives/Kbd";
 import { AnchorNavLink } from "../../primitives/AnchorNavLink";
 import { NAV_ITEMS } from "../../lib/content";
 import { cn } from "../../../lib/utils";
@@ -65,7 +64,7 @@ export default function Navbar({ onOpenPalette }) {
               {NAV_ITEMS.map((item) => {
                 const isHovered = hoveredNav === item.id;
                 const baseCls =
-                  "relative rounded-sm px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors duration-300 text-fg-muted hover:text-fg";
+                  "relative rounded-sm px-3.5 py-1.5 font-sans text-[14px] font-medium transition-colors duration-300 text-fg-muted hover:text-fg";
 
                 return (
                   <NavLink
@@ -96,14 +95,6 @@ export default function Navbar({ onOpenPalette }) {
 
           {/* ponytail: single flex container handles mobile and desktop header actions */}
           <div className="flex items-center gap-2 md:gap-3">
-            <button
-              onClick={onOpenPalette}
-              className="hidden items-center gap-2 rounded-sm border border-border bg-elev1 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-fg-muted transition-colors duration-300 hover:border-border-hi hover:text-fg md:inline-flex"
-              aria-label="Open command palette"
-            >
-              <span>Search</span>
-              <Kbd>⌘K</Kbd>
-            </button>
             <div className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border bg-elev1 text-fg-muted transition-colors duration-300 hover:border-border-hi hover:text-fg md:h-[34px] md:w-[34px]">
               <ToggleTheme animationType="circle-spread" duration={600} />
             </div>

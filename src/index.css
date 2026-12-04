@@ -154,22 +154,6 @@ html.light .footer-watermark {
     color-scheme: light dark;
   }
 
-  html,
-  body {
-    background-color: var(--bg-base);
-    color: var(--fg);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    text-wrap: balance;
-  }
-
-  body {
-    min-height: 100svh;
-    overflow-x: clip;
-  }
-
   ::selection {
     background: var(--fg);
     color: var(--bg-base);
@@ -198,6 +182,23 @@ html.light .footer-watermark {
   ::-webkit-scrollbar-thumb:hover {
     background: var(--fg-dim);
   }
+}
+
+/* Unlayered base typography so Plus Jakarta Sans overrides plugin defaults */
+html,
+body {
+  background-color: var(--bg-base);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  text-wrap: pretty;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: clip;
 }
 
 /* Grain texture layer */
@@ -252,31 +253,31 @@ html.light .footer-watermark {
   }
 }
 
-/* Mono helpers */
+/* UI label & tabular mono helpers */
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
 .mono-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   line-height: 1.4;
 }
 
 .mono-micro {
   font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   line-height: 1.4;
 }
 
 .mono-data {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
 }
 
 /* Display helpers */
@@ -394,21 +395,23 @@ html.light .hero-portrait-mobile img {
 html.light .hero-portrait-desktop {
   opacity: 0.95;
   mask-image: 
-    radial-gradient(ellipse 95% 103% at 56% 44%, black 18%, rgba(0,0,0,0.85) 66%, transparent 117%),
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 16%, black 26%, black 76%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 13%, black 86%, transparent 100%),
+    radial-gradient(ellipse 95% 103% at 56% 44%, black 18%, rgba(0,0,0,0.85) 66.5%, transparent 117%),
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 13.8%, black 23%, black 100%),
+    linear-gradient(to left, transparent 0%, black 27%, black 100%),
+    linear-gradient(to top, transparent 0%, transparent 4%, black 16%, black 100%),
     radial-gradient(circle at 0% 0%, transparent 0%, transparent 3%, black 38%),
     radial-gradient(circle at 100% 0%, transparent 0%, transparent 8%, black 43%),
-    radial-gradient(circle at 0% 100%, transparent 0%, transparent 25%, black 60%),
-    radial-gradient(circle at 100% 100%, transparent 0%, transparent 25%, black 60%);
+    radial-gradient(circle at 0% 100%, transparent 0%, transparent 19%, black 54%),
+    radial-gradient(circle at 100% 100%, transparent 0%, transparent 22%, black 57%);
   -webkit-mask-image: 
-    radial-gradient(ellipse 95% 103% at 56% 44%, black 18%, rgba(0,0,0,0.85) 66%, transparent 117%),
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 16%, black 26%, black 76%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 13%, black 86%, transparent 100%),
+    radial-gradient(ellipse 95% 103% at 56% 44%, black 18%, rgba(0,0,0,0.85) 66.5%, transparent 117%),
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 13.8%, black 23%, black 100%),
+    linear-gradient(to left, transparent 0%, black 27%, black 100%),
+    linear-gradient(to top, transparent 0%, transparent 4%, black 16%, black 100%),
     radial-gradient(circle at 0% 0%, transparent 0%, transparent 3%, black 38%),
     radial-gradient(circle at 100% 0%, transparent 0%, transparent 8%, black 43%),
-    radial-gradient(circle at 0% 100%, transparent 0%, transparent 25%, black 60%),
-    radial-gradient(circle at 100% 100%, transparent 0%, transparent 25%, black 60%);
+    radial-gradient(circle at 0% 100%, transparent 0%, transparent 19%, black 54%),
+    radial-gradient(circle at 100% 100%, transparent 0%, transparent 22%, black 57%);
   mask-composite: intersect;
   -webkit-mask-composite: source-in;
 }

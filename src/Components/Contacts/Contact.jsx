@@ -7,7 +7,6 @@ import { Container } from "../../primitives/Container";
 import { SectionHeading } from "../../primitives/SectionHeading";
 import { PrimaryCTA } from "../../primitives/PrimaryCTA";
 import { Reveal } from "../../primitives/Reveal";
-import { StatusPulse } from "../../primitives/StatusPulse";
 import { Caret } from "../../primitives/Caret";
 import { Kbd } from "../../primitives/Kbd";
 import { EASE } from "../../lib/ease";
@@ -47,7 +46,7 @@ export default function Contacts() {
         <title>Contact — Ridwanul.dev</title>
         <meta
           name="description"
-          content="Get in touch with Ridwanul Azim Zawad — software engineer at Amaze Venture. Open to freelance, contract, and hybrid roles."
+          content="Get in touch with Ridwanul Azim Zawad — software engineer at A Maze Venture. Open to freelance, contract, and hybrid roles."
         />
       </Helmet>
 
@@ -151,14 +150,6 @@ export default function Contacts() {
                 onSubmit={onSubmit}
                 className="relative overflow-hidden rounded-md border border-border bg-elev1 shadow-sm"
               >
-                {/* Header */}
-                <div className="flex h-12 md:h-14 items-center justify-between border-b border-border px-4 md:px-5">
-
-                  <div className="flex items-center gap-2">
-
-                  </div>
-                </div>
-
                 {/* Body */}
                 <div className="space-y-px bg-border">
                   <Field

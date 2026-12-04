@@ -6,7 +6,7 @@ export const SITE = {
   meta: "Building and shipping for the web",
   version: "v2.0",
   description:
-    "Associate Software Engineer at Amaze Venture — design, build, and ship considered products end-to-end.",
+    "Associate Software Engineer at A Maze Venture — design, build, and ship considered products end-to-end.",
 };
 
 export const NAV_ITEMS = [

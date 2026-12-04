@@ -196,7 +196,7 @@ export default function Hero() {
           className="max-w-2xl lg:max-w-3xl"
         >
           <div className="mb-4 sm:mb-5">
-            <span className="mono-label inline-block tracking-[0.2em] text-fg-muted border-b border-white/20 pb-1 text-[11px] sm:text-xs">
+            <span className="mono-label inline-block tracking-[0.2em] text-fg-muted border-b border-fg/25 pb-1 text-[11px] sm:text-xs">
               SOFTWARE ENGINEER
             </span>
           </div>
@@ -288,21 +288,23 @@ export default function Hero() {
         speed={55}
       />
 
-      {/* Live Tuner Floating UI Control */}
-      <HeroTuner
-        settings={tunerSettings}
-        onUpdate={setTunerSettings}
-        onReset={() => {
-          setTunerSettings(DEFAULT_DUAL_SETTINGS);
-          try {
-            localStorage.setItem("hero_tuner_dual_settings", JSON.stringify(DEFAULT_DUAL_SETTINGS));
-          } catch {
-            // ignore
-          }
-        }}
-        activeTheme={currentTheme}
-        onThemeChange={handleThemeChange}
-      />
+      {/* Live Tuner Floating UI Control (Disabled for production - kept in codebase for future tuning) */}
+      {false && (
+        <HeroTuner
+          settings={tunerSettings}
+          onUpdate={setTunerSettings}
+          onReset={() => {
+            setTunerSettings(DEFAULT_DUAL_SETTINGS);
+            try {
+              localStorage.setItem("hero_tuner_dual_settings", JSON.stringify(DEFAULT_DUAL_SETTINGS));
+            } catch {
+              // ignore
+            }
+          }}
+          activeTheme={currentTheme}
+          onThemeChange={handleThemeChange}
+        />
+      )}
     </section>
   );
 }

@@ -41,13 +41,13 @@ export function PrimaryCTA({
   };
 
   const sizes = {
-    sm: "px-3 py-1.5 text-xs",
-    md: "px-4 py-2 text-xs md:px-5 md:py-2.5 md:text-sm",
-    lg: "px-5 py-2.5 text-xs md:px-6 md:py-3 md:text-sm",
+    sm: "px-3.5 py-2 text-[13px]",
+    md: "px-4 py-2 text-sm md:px-5 md:py-2.5",
+    lg: "px-5 py-2.5 text-sm md:px-6 md:py-3",
   };
 
   const base =
-    "cta group/cta relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-sm font-mono uppercase tracking-[0.18em] transition-colors duration-300 select-none cursor-pointer";
+    "cta group/cta relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-sm font-sans font-medium tracking-tight transition-colors duration-300 select-none cursor-pointer";
 
   const variants = {
     outline: "border border-border-hi text-fg hover:border-fg",
@@ -60,10 +60,16 @@ export function PrimaryCTA({
   const inner = (
     <>
       {variant === "outline" && (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -translate-y-full bg-fg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-y-0"
-        />
+        <>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-fg/80"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -translate-y-[calc(100%+2px)] bg-fg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-y-0"
+          />
+        </>
       )}
       <span
         className={cn(

@@ -209,7 +209,7 @@ export default function Services() {
         <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
 
         <Container size="default" className="relative">
-          <div className="mb-6 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Engagements"
               title="What I can do,"
@@ -217,23 +217,6 @@ export default function Services() {
               body="Available for initial technical planning, full-stack implementation, or production deployments."
               className="mb-0"
             />
-          </div>
-
-          {/* Sequential Phase Pipeline Connector */}
-          <div className="mb-8 hidden items-center gap-4 font-mono text-[11px] text-[var(--fg-dim)] md:flex">
-            {validServices.map((s, idx) => (
-              <div key={s.id} className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  <span className="text-fg font-medium tracking-wider">
-                    PHASE 0{idx + 1}
-                  </span>
-                </div>
-                {idx < validServices.length - 1 && (
-                  <span className="h-px w-12 bg-border-hi" aria-hidden="true" />
-                )}
-              </div>
-            ))}
           </div>
 
           {/* 3-Column Grid: Each card arrives from the RIGHT on its dedicated scroll stage */}

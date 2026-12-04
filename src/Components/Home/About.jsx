@@ -22,11 +22,11 @@ const ICONS = {
 };
 
 function ScrubbedWord({ word, progress, range, isLead }) {
-  const opacity = useTransform(progress, range, [0.38, 1]);
+  const opacity = useTransform(progress, range, [0.35, 1]);
   return (
     <motion.span
       style={{ opacity }}
-      className={`inline-block mr-[0.28em] transition-opacity duration-100 ${
+      className={`inline-block mr-[0.28em] ${
         isLead ? "text-fg font-medium" : "text-fg-muted"
       }`}
     >
@@ -35,22 +35,17 @@ function ScrubbedWord({ word, progress, range, isLead }) {
   );
 }
 
-function ScrubbedBioParagraph({ lead, body }) {
-  const targetRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-    offset: ["start 88%", "start 48%"],
-  });
-
+function ScrubbedBioParagraph({ lead, body, scrollYProgress, startIndex, totalWords }) {
   const leadWords = lead.split(" ");
   const bodyWords = body.split(" ");
   const allWords = [...leadWords, ...bodyWords];
 
   return (
-    <p ref={targetRef} className="body-l leading-relaxed text-balance">
+    <p className="body-l leading-relaxed text-balance">
       {allWords.map((word, idx) => {
-        const start = idx / allWords.length;
-        const end = Math.min(1, start + 1.2 / allWords.length);
+        const globalIdx = startIndex + idx;
+        const start = (globalIdx / totalWords) * 0.9;
+        const end = Math.min(1, start + 0.08);
         const isLead = idx < leadWords.length;
         return (
           <ScrubbedWord
@@ -85,7 +80,28 @@ const ABOUT_PARAGRAPHS = [
   },
 ];
 
+const ABOUT_PARAGRAPHS_WITH_OFFSETS = (() => {
+  let cursor = 0;
+  return ABOUT_PARAGRAPHS.map((p) => {
+    const count = p.lead.split(" ").length + p.body.split(" ").length;
+    const item = { ...p, startIndex: cursor };
+    cursor += count;
+    return item;
+  });
+})();
+
+const TOTAL_ABOUT_WORDS = ABOUT_PARAGRAPHS.reduce(
+  (sum, p) => sum + p.lead.split(" ").length + p.body.split(" ").length,
+  0
+);
+
 export default function About({ showTopBorder = true }) {
+  const bioRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: bioRef,
+    offset: ["start 72%", "end 52%"],
+  });
+
   return (
     <section
       id="about"
@@ -101,11 +117,18 @@ export default function About({ showTopBorder = true }) {
         />
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
-          {/* Left: bio paragraphs with scroll-scrubbed reading highlight */}
+          {/* Left: bio paragraphs with sequential scroll-scrubbed reading highlight */}
           <div className="md:col-span-7">
-            <div className="space-y-6 md:space-y-7">
-              {ABOUT_PARAGRAPHS.map((p, i) => (
-                <ScrubbedBioParagraph key={i} lead={p.lead} body={p.body} />
+            <div ref={bioRef} className="space-y-6 md:space-y-7">
+              {ABOUT_PARAGRAPHS_WITH_OFFSETS.map((p, i) => (
+                <ScrubbedBioParagraph
+                  key={i}
+                  lead={p.lead}
+                  body={p.body}
+                  scrollYProgress={scrollYProgress}
+                  startIndex={p.startIndex}
+                  totalWords={TOTAL_ABOUT_WORDS}
+                />
               ))}
             </div>
 
@@ -157,7 +180,7 @@ export default function About({ showTopBorder = true }) {
                   >
                     <img
                       src={amazeLogo}
-                      alt="Amaze Venture"
+                      alt="A Maze Venture"
                       className="h-9 w-auto max-w-full shrink-0 dark:brightness-0 dark:invert opacity-90 md:h-12 transition-all"
                     />
                     <span className="mono-label text-fg-muted text-center">
@@ -204,7 +227,7 @@ export default function About({ showTopBorder = true }) {
                         aria-hidden
                       />
                       <span className="text-fg-muted text-sm md:text-base">
-                        Building full-stack at Amaze Venture
+                        Building full-stack at A Maze Venture
                       </span>
                     </li>
                     <li className="flex items-center gap-3">

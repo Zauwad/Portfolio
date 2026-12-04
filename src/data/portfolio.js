@@ -16,7 +16,7 @@ export const projects = [
     ],
     stack: ["React", "Django REST", "JWT", "SQLite", "Docker", "Azure VM", "GSAP"],
     difficulty:
-      "Keeping financial records and approvals strictly separated across three sister companies on a shared database.",
+      "Isolating every company's financial records on a single shared database.",
     futurePlan:
       "Company spending analytics, automated Excel exports, and accounting software webhooks.",
     architecture: {
@@ -90,7 +90,7 @@ export const projects = [
     ],
     stack: ["React", "Express.js", "MongoDB", "Stripe", "Firebase Auth", "JWT", "Tailwind"],
     difficulty:
-      "Managing different permissions for three distinct user roles while handling live credit card subscriptions and real-time class booking limits.",
+      "Syncing Stripe subscription webhooks while preventing concurrent class overbooking.",
     futurePlan:
       "Automated workout recommendations and social community feeds.",
     architecture: {
@@ -156,7 +156,7 @@ export const projects = [
     ],
     stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "React Three Fiber", "Three.js", "GLSL"],
     difficulty:
-      "Running a 1,500-point 3D interactive graphics simulation smoothly at 60 fps without slowing down the browser or user inputs.",
+      "Keeping a 1,500-point WebGL simulation at 60 fps on low-power devices.",
     futurePlan:
       "Connect live search data sources and launch the visual workflow builder.",
     architecture: {
@@ -213,7 +213,7 @@ export const projects = [
     ],
     stack: ["React", "Firebase", "Tailwind", "MongoDB"],
     difficulty:
-      "Allowing users to view and log plant care offline, then synchronizing changes smoothly once internet reconnects.",
+      "Logging care offline and reconciling updates reliably on reconnect.",
     futurePlan:
       "Sensor integration for live soil moisture detection and automated alerts.",
     architecture: {
@@ -262,7 +262,7 @@ export const projects = [
     ],
     stack: ["React", "Firebase", "Express", "Tailwind"],
     difficulty:
-      "Managing live doctor schedules to prevent appointment overlap while keeping patient records strictly private.",
+      "Enforcing 15-minute buffers between bookings while restricting notes to patient and doctor.",
     futurePlan: "Live in-browser video calls and automated prescription summaries.",
     architecture: {
       category: "Healthcare Scheduling Portal",
@@ -305,7 +305,7 @@ export const projects = [
     ],
     stack: ["React", "Firebase", "Tailwind"],
     difficulty:
-      "Building smooth interactive quizzes with audio speech feedback that work reliably on low-bandwidth mobile devices.",
+      "Keeping speech synthesis quizzes responsive on low-bandwidth mobile connections.",
     futurePlan:
       "Community leaderboards, study groups, and personalized vocabulary recommendations.",
     architecture: {
@@ -349,7 +349,7 @@ export const projects = [
     ],
     stack: ["React", "Firebase", "MongoDB", "Express", "JWT", "Tailwind"],
     difficulty:
-      "Creating fast, instant article search across large blog archives while keeping author publishing secure.",
+      "Delivering sub-50ms weighted full-text search without an external search server.",
     futurePlan:
       "Article reader analytics, audio narration, and newsletter distribution.",
     architecture: {
@@ -455,8 +455,8 @@ export const experience = [
   {
     id: "amaze",
     role: "Associate Software Engineer",
-    org: "Amaze Venture",
-    when: "Current · In Production",
+    org: "A Maze Venture",
+    when: "Current",
     points: [
       "Develop and maintain production web applications across backend services, databases, and user interfaces.",
       "Design database structures and optimize data queries to keep systems running fast.",
@@ -468,7 +468,7 @@ export const experience = [
     id: "cs",
     role: "Computer Science",
     org: "Academic & Practice",
-    when: "Foundations → Ongoing",
+    when: "Foundations",
     points: [
       "Rigorous grounding in algorithms, data structures, and computer science fundamentals.",
       "Continuous study of scalable systems design, cloud architecture, and modern web engineering.",

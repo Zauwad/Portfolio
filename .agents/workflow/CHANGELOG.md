@@ -2,6 +2,164 @@
 
 ## [Unreleased]
 
+### Changed — 2026-12-04
+
+**Time:** 2026-12-04 18:36 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Tighten Horizontal Gap Between Vertical Timeline Bar and Experience Cards
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- After simplifying Experience dates to `Current` and `Foundations`, the 3-column left label track created excess empty horizontal space between the vertical timeline line and the Experience cards.
+
+**What changed (Exact Operational Solution):**
+- Narrowed the desktop timeline column from 3 columns to 2 columns (`md:col-span-2`), expanded the cards to 10 columns (`md:col-span-10`), and tightened the grid gap (`md:gap-5`) and label padding (`md:pl-10`).
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Scroll to `#experience` on desktop to see the tighter, balanced spacing between the vertical timeline bar and milestone cards.
+
+**Technical Implementation (Tech Lead):**
+- Updated grid track proportions in `src/Components/Home/Experience.jsx` (`md:col-span-2` / `md:col-span-10`, `md:gap-5`, `md:pl-10`).
+- Verified `npm run build` (0 errors) and live `#experience` spacing (`gapPx: 171`, `0` page/network errors).
+
+**Files:**
+- `src/Components/Home/Experience.jsx`
+
+**Impact:** route / UI
+
+
+### Fixed — 2026-12-04
+
+**Time:** 2026-12-04 18:25 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Standardize Outline Button Top Borders, Fix Light Hero Underline, Remove Navbar Search Shortcut, Clean Experience Dates, and Sync About Scroll Reading Focus
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- Hover-fill outline buttons had inconsistent top border visibility due to subpixel `-translate-y-full` edge peeking on only some buttons.
+- The Hero `SOFTWARE ENGINEER` underline used `border-white/20`, making it invisible on the light theme.
+- The `Search ⌘K` button in the navbar felt like a generic AI portfolio tell while `⌘K` keyboard navigation already works globally.
+- Experience entries displayed redundant `In Production` and `Ongoing` suffixes.
+- The About bio's 4 paragraphs ran independent `useScroll` hooks, causing multiple paragraphs to illuminate simultaneously out of sync with the reader's scroll position.
+
+**What changed (Exact Operational Solution):**
+- Added an explicit `1.5px` top accent bar (`bg-fg/80`) and `-translate-y-[calc(100%+2px)]` fill offset to all `variant="outline"` `PrimaryCTA` buttons so every hover-fill button shares the same top border.
+- Changed the Hero `SOFTWARE ENGINEER` underline from `border-white/20` to theme-aware `border-fg/25`.
+- Removed the `Search ⌘K` button from the navbar while keeping global `⌘K` keyboard shortcut support active.
+- Cleaned Experience timestamps to `Current` and `Foundations` (removing `In Production` and `Ongoing`).
+- Replaced the 4 per-paragraph scroll trackers in `About.jsx` with a single shared `useScroll` across the bio container (`offset: ["start 72%", "end 52%"]`), illuminating words sequentially from paragraph 1 through paragraph 4 in sync with reading position.
+
+**UI & Screen Navigation:**
+- **Route:** `/`, `/about`, `/projects`, `/contacts`
+- **Where to See It:** Toggle Dark/Light themes on `/` to see the `SOFTWARE ENGINEER` underline and consistent top borders on outline buttons; scroll through `#about` to watch paragraphs illuminate sequentially; check `#experience` for clean `Current` and `Foundations` labels.
+
+**Technical Implementation (Tech Lead):**
+- Updated `src/primitives/PrimaryCTA.jsx`, `src/Components/Home/Hero.jsx`, `src/Components/Navbar/Navbar.jsx`, `src/data/portfolio.js`, and `src/Components/Home/About.jsx`.
+- Verified `npm run build` (0 errors) and live headless Chrome checks across dark & light themes (`outlineTopBars: 6`, `p1FirstWordOpacity: 1.00`, `p4LastWordOpacity: 0.35`, `hasSearchBtn: false`, `0` page/network errors).
+
+**Files:**
+- `src/primitives/PrimaryCTA.jsx`
+- `src/Components/Home/Hero.jsx`
+- `src/Components/Navbar/Navbar.jsx`
+- `src/data/portfolio.js`
+- `src/Components/Home/About.jsx`
+
+**Impact:** route / UI
+
+
+### Changed — 2026-12-04
+
+**Time:** 2026-12-04 18:06 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Restore Original Website Copy and Section Headings While Keeping Concise Core Challenges
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- After reviewing the updated site, the user preferred the original website copy, section headings, and descriptions across all pages, while wanting to keep only the newly tightened Core Challenge callouts on project cards alongside the visual, layout, and typography improvements.
+
+**What changed (Exact Operational Solution):**
+- Restored original section headings, About paragraphs, project descriptions, Stack/Services/Footer/Contact/BrandMark copy, and Case Study labels back to their pre-edit wording.
+- Kept all 7 tightened, non-overlapping `Core Challenge` (`difficulty`) texts in `src/data/portfolio.js`.
+- Preserved all layout, Hero lock, mobile Featured Work image-first order, `Plus Jakarta Sans` font fix, and visual-tell/bugfix improvements.
+
+**UI & Screen Navigation:**
+- **Route:** `/`, `/projects`, `/projects/:id`, `/about`, `/stack`, `/contacts`
+- **Where to See It:** All routes display the original headings and copy, while Featured Work and `/projects` cards keep the concise Core Challenge callouts and mobile picture-first layout.
+
+**Technical Implementation (Tech Lead):**
+- Restored text strings across `src/data/portfolio.js`, `src/Components/Home/About.jsx`, `src/Components/Home/FeaturedWork.jsx`, `src/Components/Home/Stack.jsx`, `src/Components/Home/Experience.jsx`, `src/Components/Home/Services.jsx`, `src/Components/Footer/Footer.jsx`, `src/Components/Contacts/Contact.jsx`, `src/Components/Projects/Projects.jsx`, `src/Components/Projects/ProjectDetails.jsx`, and `src/primitives/BrandMark.jsx`.
+- Verified `npm run build` (0 errors) and live headless Chrome check (`0` page/network errors, `imageIsFirst: true`, concise Core Challenges intact).
+
+**Files:**
+- `src/data/portfolio.js`
+- `src/Components/Home/About.jsx`
+- `src/Components/Home/FeaturedWork.jsx`
+- `src/Components/Home/Stack.jsx`
+- `src/Components/Home/Experience.jsx`
+- `src/Components/Home/Services.jsx`
+- `src/Components/Footer/Footer.jsx`
+- `src/Components/Contacts/Contact.jsx`
+- `src/Components/Projects/Projects.jsx`
+- `src/Components/Projects/ProjectDetails.jsx`
+- `src/primitives/BrandMark.jsx`
+
+**Impact:** route / UI
+
+
+### Changed — 2026-12-04
+
+**Time:** 2026-12-04 17:50 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Lock Light Hero Settings, Reorder Mobile Featured Work Image First, Fix Typography Override, and Strip Visual Tells and Copy Redundancies
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- Lightswind's unlayered body font rule overrode `Plus Jakarta Sans` with system `ui-sans-serif` on 151 nodes, while `JetBrains Mono` dominated navigation and buttons.
+- On mobile Featured Work cards, text appeared above the project screenshot instead of leading with the visual preview.
+- Placeholder `Activity` sparklines, RGB corner glow blobs, `PHASE 01–03` bars, `01 //` prefixes, pulsing `Live` dot, `08 · NEXT CHAPTER`, `[01]` footer brackets, double button arrows, empty Contact/Signature containers, and duplicate `⌘K` entries added AI/template noise.
+- Project descriptions and Core Challenge boxes repeated each other, About had 4 dense paragraphs plus a duplicate `Amaze Venture` bullet, and the company name spelling was inconsistent.
+
+**What changed (Exact Operational Solution):**
+- Locked the user's tuned Light theme hero portrait settings (`cutBL: 19`, `cutBR: 22`, `fadeLeft: 23`, `fadeRight: 27`, `fadeTop: 0`, `fadeBottom: 12`, `hideBottom: 4`), kept Dark theme defaults, and disabled `HeroTuner` for production.
+- Reordered mobile Featured Work cards (`order-1 lg:order-2` on preview image, `order-2 lg:order-1` on text) so project screenshots appear first on mobile while preserving desktop layout.
+- Fixed the `ui-sans-serif` override in `src/index.css`, removed the duplicate Google Fonts link in `index.html`, and switched navigation, buttons, and UI labels to `Plus Jakarta Sans` (>= 12–13px) while reserving `JetBrains Mono` for tech chips, shortcuts, and tabular data.
+- Removed fake `Activity` sparklines, RGB corner glow blobs, `PHASE 01–03` connector, `01 //` prefixes, pulsing `Live` dot, `08 · NEXT CHAPTER`, `[01]` beside `Back to top ↑`, empty Contact header & Signature divider, double CTA arrows, and duplicate `⌘K` commands.
+- Applied short literal section headings (`About`, `Selected work`, `Stack`, `Experience`, `Services`, `Contact`, `Ridwanul Azim`), trimmed About to 3 concise paragraphs without the duplicate company bullet, rewrote all 7 project cards with distinct concise descriptions and Core Challenges, simplified Case Study labels, and unified company spelling to `A Maze Venture`.
+
+**UI & Screen Navigation:**
+- **Route:** `/`, `/projects`, `/projects/:id`, `/about`, `/stack`, `/contacts`
+- **Where to See It:** View `/` on mobile to see project screenshots first in Featured Work, `/` on desktop for the locked Light/Dark hero portrait and clean `Plus Jakarta Sans` typography, and `/projects/1` for plain-English Case Study labels.
+
+**Technical Implementation (Tech Lead):**
+- Updated `DEFAULT_DUAL_SETTINGS.light` in `src/Components/Home/HeroTuner.jsx`, `:root.light .hero-portrait-desktop` and unlayered `html, body` font rules in `src/index.css`, and re-gated `<HeroTuner />` in `src/Components/Home/Hero.jsx`.
+- Verified `npm run build` (0 errors) and live headless Chrome DOM checks (`Plus Jakarta Sans` active on 152 nodes, `ui-sans-serif` 0 nodes, `imageIsFirst: true` on mobile, 0 page/network errors).
+
+**Files:**
+- `index.html`
+- `src/index.css`
+- `src/data/portfolio.js`
+- `src/lib/content.js`
+- `src/primitives/BrandMark.jsx`
+- `src/primitives/PrimaryCTA.jsx`
+- `src/primitives/SvgSignature.jsx`
+- `src/Components/CommandPalette/CommandPalette.jsx`
+- `src/Components/Contacts/Contact.jsx`
+- `src/Components/Footer/Footer.jsx`
+- `src/Components/Home/About.jsx`
+- `src/Components/Home/Experience.jsx`
+- `src/Components/Home/FeaturedWork.jsx`
+- `src/Components/Home/Hero.jsx`
+- `src/Components/Home/HeroTuner.jsx`
+- `src/Components/Home/Services.jsx`
+- `src/Components/Home/Stack.jsx`
+- `src/Components/Navbar/Navbar.jsx`
+- `src/Components/Projects/ProjectDetails.jsx`
+- `src/Components/Projects/Projects.jsx`
+
+**Impact:** route / UI
+
+
 ### Added — 2026-12-04
 
 **Time:** 2026-12-04 16:32 (UTC+6)

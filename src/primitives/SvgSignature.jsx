@@ -75,16 +75,6 @@ export function SvgSignature({ className, showLabel = true }) {
           transition={{ duration: 1.6, delay: 1.6, ease: [0.16, 1, 0.3, 1] }}
         />
       </svg>
-
-      {showLabel && (
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
-          transition={{ duration: 0.8, delay: 1.8, ease: "easeOut" }}
-          className="flex items-center gap-3 pt-1 border-t border-border/60"
-        >
-        </motion.div>
-      )}
     </div>
   );
 }

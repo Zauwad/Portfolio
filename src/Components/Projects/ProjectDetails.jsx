@@ -149,10 +149,6 @@ export default function ProjectDetails() {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span
-                  className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"
-                  aria-hidden
-                />
                 <span className="mono-label text-fg-muted text-xs">
                   Live
                 </span>
@@ -339,7 +335,7 @@ export default function ProjectDetails() {
                       <div className="space-y-8">
                         {project.architecture?.category && (
                           <div className="border-b border-border/80 pb-4">
-                            <span className="mono-micro font-mono text-[10px] text-accent uppercase tracking-wider block mb-1">
+                            <span className="mono-label text-xs text-fg-dim block mb-1">
                               SYSTEM CLASSIFICATION
                             </span>
                             <h3 className="h3-card font-serif text-fg text-xl md:text-2xl">
@@ -359,14 +355,9 @@ export default function ProjectDetails() {
                                   key={i}
                                   className="rounded-sm border border-border bg-elev1 p-4 transition-colors hover:border-border-hi"
                                 >
-                                  <div className="flex items-center gap-2 mb-1.5">
-                                    <span className="font-mono text-accent text-xs font-semibold">
-                                      0{i + 1} //
-                                    </span>
-                                    <h4 className="font-medium text-fg text-sm">
-                                      {h.title}
-                                    </h4>
-                                  </div>
+                                  <h4 className="font-medium text-fg text-sm mb-1.5">
+                                    {h.title}
+                                  </h4>
                                   <p className="body-s text-xs md:text-[13px] text-fg-muted leading-relaxed">
                                     {h.description}
                                   </p>
@@ -387,7 +378,7 @@ export default function ProjectDetails() {
                                   key={i}
                                   className="rounded-sm border border-border bg-elev1/80 p-3"
                                 >
-                                  <span className="mono-micro font-mono text-[10px] text-accent block uppercase mb-1">
+                                  <span className="mono-label text-xs text-fg-dim block mb-1">
                                     {l.layer}
                                   </span>
                                   <span className="font-mono text-xs text-fg">
@@ -458,14 +449,9 @@ export default function ProjectDetails() {
                                   key={i}
                                   className="rounded-sm border border-border bg-elev1/80 p-4 transition-colors hover:border-border-hi"
                                 >
-                                  <div className="flex items-center gap-2 mb-2">
-                                    <span className="font-mono text-accent text-xs font-semibold">
-                                      0{i + 1} //
-                                    </span>
-                                    <h4 className="font-medium text-fg text-sm">
-                                      {note.title}
-                                    </h4>
-                                  </div>
+                                  <h4 className="font-medium text-fg text-sm mb-2">
+                                    {note.title}
+                                  </h4>
                                   <p className="body-s text-xs md:text-[13px] text-fg-muted leading-relaxed">
                                     {note.takeaway}
                                   </p>
@@ -506,7 +492,7 @@ export default function ProjectDetails() {
                             project.
                           </p>
                           <PrimaryCTA variant="solid" size="md" href={project.link} target="_blank" rel="noreferrer">
-                            Open the project ↗
+                            Open the project
                           </PrimaryCTA>
                         </div>
                       </div>

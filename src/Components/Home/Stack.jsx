@@ -4,49 +4,30 @@ import { Container } from "../../primitives/Container";
 import { SectionHeading } from "../../primitives/SectionHeading";
 import { Reveal } from "../../primitives/Reveal";
 import { skills } from "../../data/portfolio";
-import { Sparkline } from "../../primitives/Sparkline";
 import { TECH_ICONS } from "../../lib/techIcons";
-import { mulberry32 } from "../../lib/rng";
 
 const COLUMNS = [
   {
     id: "frontend",
     label: "Frontend",
-    icon: "◇",
     tagline: "Fast, responsive interfaces designed for smooth user experiences.",
   },
   {
     id: "backend",
     label: "Backend",
-    icon: "◆",
     tagline: "Secure APIs, reliable data flow, and dependable server logic.",
   },
   {
     id: "data",
     label: "Data",
-    icon: "⊡",
     tagline: "Structured databases optimized for speed, safety, and scale.",
   },
   {
     id: "tools",
     label: "Tools & Ops",
-    icon: "✦",
     tagline: "Automated deployments, cloud hosting, and disciplined testing.",
   },
 ];
-
-function makeSpark(seed) {
-  const rng = mulberry32(seed);
-  const len = 14;
-  let v = 4 + rng() * 4;
-  const out = [];
-  for (let i = 0; i < len; i++) {
-    v += (rng() - 0.45) * 2.2;
-    v = Math.max(2, Math.min(14, v));
-    out.push(Number(v.toFixed(1)));
-  }
-  return out;
-}
 
 export default function Stack({ showTopBorder = true }) {
   const [hoveredTech, setHoveredTech] = useState(null);
@@ -68,7 +49,6 @@ export default function Stack({ showTopBorder = true }) {
         <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4 rounded-xl overflow-hidden shadow-lg">
           {COLUMNS.map((col, idx) => {
             const items = skills[col.id] || [];
-            const data = makeSpark(idx * 97 + 13);
 
             return (
               <Reveal
@@ -79,12 +59,12 @@ export default function Stack({ showTopBorder = true }) {
                 <div>
                   {/* Column header */}
                   <header className="mb-4 md:mb-5 border-b border-border pb-3">
-                    <span className="font-mono text-xs sm:text-[13px] text-fg font-medium tracking-wide">
+                    <span className="font-sans text-sm text-fg font-semibold tracking-tight">
                       {col.label}
                     </span>
                   </header>
 
-                  <p className="body-s mb-5 md:mb-6 text-xs sm:text-[13px] leading-relaxed italic text-fg-muted">
+                  <p className="body-s mb-5 md:mb-6 text-[13px] leading-relaxed italic text-fg-muted">
                     "{col.tagline}"
                   </p>
 
@@ -132,16 +112,6 @@ export default function Stack({ showTopBorder = true }) {
                       );
                     })}
                   </div>
-                </div>
-
-                {/* Bottom sparkline & activity */}
-                <div className="mt-6 md:mt-8 border-t border-border pt-4">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="mono-label font-mono text-[10px] text-fg-dim">
-                      Activity
-                    </span>
-                  </div>
-                  <Sparkline data={data} height={28} />
                 </div>
               </Reveal>
             );

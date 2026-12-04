@@ -10,9 +10,9 @@ export function BrandMark({
   className,
 }) {
   const sizes = {
-    sm: { brand: "text-[13px]", tag: "text-[10px]" },
-    md: { brand: "text-[14px]", tag: "text-[11px]" },
-    lg: { brand: "text-[18px]", tag: "text-[12px]" },
+    sm: { brand: "text-[14px]", tag: "text-[12px]" },
+    md: { brand: "text-[15px]", tag: "text-[12px]" },
+    lg: { brand: "text-[18px]", tag: "text-[13px]" },
   };
   const sz = sizes[size];
 
@@ -20,7 +20,7 @@ export function BrandMark({
     <span className={cn("inline-flex items-baseline gap-2", className)}>
       <span
         className={cn(
-          "font-mono font-medium tracking-tight text-fg",
+          "font-sans font-semibold tracking-tight text-fg",
           sz.brand
         )}
       >

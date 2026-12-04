@@ -246,9 +246,6 @@ export default function Projects() {
               transition={{ duration: 0.9, ease: EASE }}
               className="flex flex-col items-center justify-center gap-5 md:gap-6 bg-elev1 p-6 text-center md:p-12"
             >
-              <span className="mono-label font-mono text-[11px] text-fg-dim">
-                08 · NEXT CHAPTER
-              </span>
               <h3
                 className="h3-card font-serif text-fg"
                 style={{ fontSize: "clamp(22px, 2.4vw, 32px)" }}
@@ -260,7 +257,7 @@ export default function Projects() {
                 something resilient and considered together.
               </p>
               <PrimaryCTA variant="solid" size="md" to="/contacts">
-                Start a project →
+                Start a project
               </PrimaryCTA>
             </motion.div>
           </div>

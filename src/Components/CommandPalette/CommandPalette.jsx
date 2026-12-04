@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "../../primitives/Container";
-import { NAV_ITEMS, SOCIALS } from "../../lib/content";
+import { SOCIALS } from "../../lib/content";
 import { EASE } from "../../lib/ease";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 
@@ -94,33 +94,10 @@ export default function CommandPalette({ open, onClose }) {
 
   const items = useMemo(() => {
     const ctx = { navigate, location };
-    const navItems = NAV_ITEMS.map((n) => ({
-      id: `nav-${n.id}`,
-      label: n.label.startsWith("Jump to")
-        ? n.label
-        : `Jump to · ${n.label}`,
-      action: () => {
-        if (n.to.startsWith("/#")) {
-          const id = n.to.slice(2);
-          if (location.pathname === "/") {
-            scrollToSection(id);
-          } else {
-            navigate("/");
-            setTimeout(() => scrollToSection(id), 250);
-          }
-        } else {
-          navigate(n.to);
-        }
-      },
-      shortcut: "",
+    return SECTION_COMMANDS.map((c) => ({
+      ...c,
+      action: () => c.action(ctx),
     }));
-    return [
-      ...navItems,
-      ...SECTION_COMMANDS.map((c) => ({
-        ...c,
-        action: () => c.action(ctx),
-      })),
-    ];
   }, [navigate, location]);
 
   const filtered = useMemo(() => {

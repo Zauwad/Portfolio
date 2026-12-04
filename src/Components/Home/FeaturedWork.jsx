@@ -55,23 +55,9 @@ function StackedProjectCard({ project, index, total, isDesktop }) {
           />
         )}
 
-        {/* Subtle background ambient gradient accent */}
-        <div
-          className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full opacity-10 blur-3xl"
-          style={{
-            background:
-              index === 0
-                ? "radial-gradient(circle, #3b82f6, transparent 70%)"
-                : index === 1
-                ? "radial-gradient(circle, #10b981, transparent 70%)"
-                : "radial-gradient(circle, #8b5cf6, transparent 70%)",
-          }}
-          aria-hidden="true"
-        />
-
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Project Editorial Information */}
-          <div className="flex flex-col justify-between lg:col-span-6 h-full">
+        <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column (Desktop) / Below Image (Mobile): Project Editorial Information */}
+          <div className="order-2 lg:order-1 flex flex-col justify-between lg:col-span-6 h-full">
             <div>
               {/* Clean project index indicator */}
               <div className="flex items-center justify-between mb-4">
@@ -156,8 +142,8 @@ function StackedProjectCard({ project, index, total, isDesktop }) {
             </div>
           </div>
 
-          {/* Right Column: 3D Holographic Tilt Card Preview */}
-          <div className="lg:col-span-6 flex items-center justify-center">
+          {/* Right Column (Desktop) / First on Mobile: 3D Holographic Tilt Card Preview */}
+          <div className="order-1 lg:order-2 lg:col-span-6 flex items-center justify-center">
             <TiltCard maxTilt={8} glare={true} className="w-full">
               <Link
                 to={`/projects/${project.id}`}

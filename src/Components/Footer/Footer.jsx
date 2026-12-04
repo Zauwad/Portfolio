@@ -175,13 +175,12 @@ export default function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="group flex items-center gap-2 text-[var(--fg-muted)] transition-colors hover:text-fg"
+            className="group flex items-center gap-2 text-[var(--fg-muted)] transition-colors hover:text-fg cursor-pointer"
           >
-            <span>BACK TO TOP</span>
+            <span>Back to top</span>
             <span className="transition-transform duration-300 group-hover:-translate-y-1">
               ↑
             </span>
-            <span className="tabular font-mono text-[10px] text-[var(--fg-dim)]">[01]</span>
           </button>
         </div>
       </Container>
