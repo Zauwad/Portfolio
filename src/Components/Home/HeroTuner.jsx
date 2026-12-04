@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const DEFAULT_DUAL_SETTINGS = {
@@ -16,6 +17,11 @@ export const DEFAULT_DUAL_SETTINGS = {
     fadeLeft: 30,
     fadeRight: 50,
     fadeTop: 16,
+    fadeBottom: 14,
+    hideLeft: 0,
+    hideRight: 0,
+    hideTop: 0,
+    hideBottom: 0,
     vignette: 88,
     isGrayscale: true,
   },
@@ -33,6 +39,11 @@ export const DEFAULT_DUAL_SETTINGS = {
     fadeLeft: 26,
     fadeRight: 24,
     fadeTop: 13,
+    fadeBottom: 14,
+    hideLeft: 0,
+    hideRight: 0,
+    hideTop: 0,
+    hideBottom: 0,
     vignette: 95,
     isGrayscale: false,
   },
@@ -42,6 +53,53 @@ export default function HeroTuner({ settings, onUpdate, onReset, activeTheme, on
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(activeTheme || "dark");
   const [copied, setCopied] = useState(false);
+  const [offsetX, setOffsetX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const drawerRef = useRef(null);
+  const dragStateRef = useRef(null);
+
+  const clampOffsetX = (nextX) => {
+    if (typeof window === "undefined") return 0;
+    const drawerWidth = drawerRef.current?.offsetWidth || 384;
+    const minX = Math.min(0, -(window.innerWidth - drawerWidth - 40));
+    return Math.max(minX, Math.min(0, nextX));
+  };
+
+  useEffect(() => {
+    const onResize = () => {
+      setOffsetX((prev) => clampOffsetX(prev));
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const handleDragStart = (e) => {
+    if (e.button !== 0 || e.target.closest("button")) return;
+    e.preventDefault();
+    dragStateRef.current = {
+      startClientX: e.clientX,
+      startOffsetX: offsetX,
+    };
+    setIsDragging(true);
+
+    const onPointerMove = (ev) => {
+      if (!dragStateRef.current) return;
+      const deltaX = ev.clientX - dragStateRef.current.startClientX;
+      setOffsetX(clampOffsetX(dragStateRef.current.startOffsetX + deltaX));
+    };
+
+    const onPointerUp = () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      dragStateRef.current = null;
+      setIsDragging(false);
+    };
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+  };
 
   // Sync tab with external theme changes
   useEffect(() => {
@@ -96,14 +154,16 @@ export default function HeroTuner({ settings, onUpdate, onReset, activeTheme, on
     }
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <>
       {/* Floating Toggle Pill */}
-      <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2">
+      <div className="fixed bottom-5 right-5 z-[90] flex items-center gap-2">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 rounded-full border border-border-hi bg-[var(--bg-elev1)]/95 px-4 py-2 text-xs font-mono font-medium text-fg shadow-2xl backdrop-blur-md transition-all hover:border-accent hover:text-accent hover:scale-105 active:scale-95"
+          className="cursor-pointer flex items-center gap-2 rounded-full border border-border-hi bg-[var(--bg-elev1)]/95 px-4 py-2 text-xs font-mono font-medium text-fg shadow-2xl backdrop-blur-md transition-all hover:border-accent hover:text-accent hover:scale-105 active:scale-95"
           title="Toggle Hero Portrait Controls"
         >
           <span className="inline-block h-2 w-2 rounded-full bg-accent animate-pulse" />
@@ -118,18 +178,29 @@ export default function HeroTuner({ settings, onUpdate, onReset, activeTheme, on
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            ref={drawerRef}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-16 right-5 z-50 w-96 max-w-[calc(100vw-2.5rem)] max-h-[82vh] overflow-y-auto rounded-2xl border border-border-hi bg-[var(--bg-elev1)]/95 p-5 text-fg shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+            style={{ right: `${20 - offsetX}px` }}
+            className="fixed bottom-16 z-[90] w-96 max-w-[calc(100vw-2.5rem)] max-h-[82vh] overflow-y-auto rounded-2xl border border-border-hi bg-[var(--bg-elev1)]/95 p-5 text-fg shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
           >
             {/* Header & Tabs */}
             <div className="space-y-3 border-b border-border pb-3 mb-4">
-              <div className="flex items-center justify-between">
+              <div
+                onPointerDown={handleDragStart}
+                onDoubleClick={() => setOffsetX(0)}
+                data-tuner-drag-handle="true"
+                title="Drag horizontally to reposition (double-click to reset)"
+                className={`flex items-center justify-between select-none ${
+                  isDragging ? "cursor-grabbing" : "cursor-grab"
+                }`}
+              >
                 <div>
-                  <span className="mono-label text-[10px] uppercase text-accent tracking-wider font-semibold block">
-                    SEPARATE THEME CONTROLS
+                  <span className="mono-label text-[10px] uppercase text-accent tracking-wider font-semibold flex items-center gap-1.5">
+                    <span aria-hidden className="text-fg-dim">⋮⋮</span>
+                    <span>SEPARATE THEME CONTROLS</span>
                   </span>
                   <h3 className="font-serif text-base font-medium text-fg">Hero Portrait Studio</h3>
                 </div>
@@ -281,7 +352,7 @@ export default function HeroTuner({ settings, onUpdate, onReset, activeTheme, on
                     </div>
                     <input
                       type="range"
-                      min="10"
+                      min="0"
                       max="80"
                       value={currentTabSettings.fadeLeft}
                       onChange={(e) => handleChange("fadeLeft", Number(e.target.value))}
@@ -314,15 +385,31 @@ export default function HeroTuner({ settings, onUpdate, onReset, activeTheme, on
                     <input
                       type="range"
                       min="0"
-                      max="40"
+                      max="60"
                       value={currentTabSettings.fadeTop}
                       onChange={(e) => handleChange("fadeTop", Number(e.target.value))}
                       className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-blue-500"
                     />
                   </div>
 
-                  {/* Vignette Radius */}
+                  {/* Bottom Fade */}
                   <div className="space-y-1">
+                    <div className="flex justify-between text-[11px]">
+                      <span className="text-fg-muted">Bottom Fade</span>
+                      <span className="text-accent font-semibold">{currentTabSettings.fadeBottom ?? 14}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="60"
+                      value={currentTabSettings.fadeBottom ?? 14}
+                      onChange={(e) => handleChange("fadeBottom", Number(e.target.value))}
+                      className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-blue-500"
+                    />
+                  </div>
+
+                  {/* Vignette Radius */}
+                  <div className="col-span-2 space-y-1">
                     <div className="flex justify-between text-[11px]">
                       <span className="text-fg-muted">Vignette</span>
                       <span className="text-accent font-semibold">{currentTabSettings.vignette}%</span>
@@ -339,10 +426,83 @@ export default function HeroTuner({ settings, onUpdate, onReset, activeTheme, on
                 </div>
               </div>
 
-              {/* SECTION 3: POSITION, SCALE & OPACITY */}
+              {/* SECTION 3: 4-EDGE HIDE / CROP */}
               <div className="space-y-3 rounded-xl border border-border/70 bg-white/[0.02] p-3.5">
                 <span className="mono-label text-[10px] uppercase text-fg-muted tracking-wider font-semibold block border-b border-border/50 pb-1.5">
-                  3. Position, Scale & Opacity ({activeTab.toUpperCase()})
+                  3. Edge Hide / Crop (% hidden)
+                </span>
+
+                <div className="grid grid-cols-2 gap-3">
+                  {/* Hide Left */}
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-[11px]">
+                      <span className="text-fg-muted">Hide Left</span>
+                      <span className="text-accent font-semibold">{currentTabSettings.hideLeft ?? 0}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="50"
+                      value={currentTabSettings.hideLeft ?? 0}
+                      onChange={(e) => handleChange("hideLeft", Number(e.target.value))}
+                      className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-blue-500"
+                    />
+                  </div>
+
+                  {/* Hide Right */}
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-[11px]">
+                      <span className="text-fg-muted">Hide Right</span>
+                      <span className="text-accent font-semibold">{currentTabSettings.hideRight ?? 0}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="50"
+                      value={currentTabSettings.hideRight ?? 0}
+                      onChange={(e) => handleChange("hideRight", Number(e.target.value))}
+                      className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-blue-500"
+                    />
+                  </div>
+
+                  {/* Hide Top */}
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-[11px]">
+                      <span className="text-fg-muted">Hide Top</span>
+                      <span className="text-accent font-semibold">{currentTabSettings.hideTop ?? 0}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="50"
+                      value={currentTabSettings.hideTop ?? 0}
+                      onChange={(e) => handleChange("hideTop", Number(e.target.value))}
+                      className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-blue-500"
+                    />
+                  </div>
+
+                  {/* Hide Bottom */}
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-[11px]">
+                      <span className="text-fg-muted">Hide Bottom</span>
+                      <span className="text-accent font-semibold">{currentTabSettings.hideBottom ?? 0}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="50"
+                      value={currentTabSettings.hideBottom ?? 0}
+                      onChange={(e) => handleChange("hideBottom", Number(e.target.value))}
+                      className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-blue-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* SECTION 4: POSITION, SCALE & OPACITY */}
+              <div className="space-y-3 rounded-xl border border-border/70 bg-white/[0.02] p-3.5">
+                <span className="mono-label text-[10px] uppercase text-fg-muted tracking-wider font-semibold block border-b border-border/50 pb-1.5">
+                  4. Position, Scale & Opacity ({activeTab.toUpperCase()})
                 </span>
 
                 <div className="space-y-2.5">
@@ -475,6 +635,7 @@ export default function HeroTuner({ settings, onUpdate, onReset, activeTheme, on
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </>,
+    document.body
   );
 }

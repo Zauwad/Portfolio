@@ -64,17 +64,45 @@ export default function Hero() {
 
   // Dynamically compute the 4-corner & 4-edge mask in real time
   const dynamicMask = useMemo(() => {
-    const { cutTL, cutTR, cutBL, cutBR, fadeLeft, fadeRight, fadeTop, vignette } = activeSettings;
+    const {
+      cutTL = 0,
+      cutTR = 0,
+      cutBL = 0,
+      cutBR = 0,
+      fadeLeft = 0,
+      fadeRight = 0,
+      fadeTop = 0,
+      fadeBottom = 14,
+      hideLeft = 0,
+      hideRight = 0,
+      hideTop = 0,
+      hideBottom = 0,
+      vignette = 88,
+    } = activeSettings;
     const vigRad = vignette;
     const vigMid = Math.max(10, vigRad * 0.7);
-    const leftMid = Math.max(10, fadeLeft * 0.6);
-    const rightStart = Math.min(95, 100 - fadeRight);
 
     const layers = [
       `radial-gradient(ellipse ${vigRad}% ${vigRad + 8}% at 56% 44%, black 18%, rgba(0,0,0,0.85) ${vigMid}%, transparent ${vigRad + 22}%)`,
-      `linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) ${leftMid}%, black ${fadeLeft}%, black ${rightStart}%, transparent 100%)`,
-      `linear-gradient(to bottom, transparent 0%, black ${fadeTop}%, black 86%, transparent 100%)`
     ];
+
+    const addEdgeMask = (direction, hide, fade, softCurve = false) => {
+      if (hide <= 0 && fade <= 0) return;
+      const end = Math.min(100, hide + fade);
+      if (fade <= 0) {
+        layers.push(`linear-gradient(${direction}, transparent 0%, transparent ${hide}%, black ${hide}%, black 100%)`);
+      } else if (softCurve) {
+        const mid = Math.min(100, hide + fade * 0.6);
+        layers.push(`linear-gradient(${direction}, transparent 0%, transparent ${hide}%, rgba(0,0,0,0.2) ${mid}%, black ${end}%, black 100%)`);
+      } else {
+        layers.push(`linear-gradient(${direction}, transparent 0%, transparent ${hide}%, black ${end}%, black 100%)`);
+      }
+    };
+
+    addEdgeMask("to right", hideLeft, fadeLeft, true);
+    addEdgeMask("to left", hideRight, fadeRight, false);
+    addEdgeMask("to bottom", hideTop, fadeTop, false);
+    addEdgeMask("to top", hideBottom, fadeBottom, false);
 
     if (cutTL > 0) layers.push(`radial-gradient(circle at 0% 0%, transparent 0%, transparent ${cutTL}%, black ${cutTL + 35}%)`);
     if (cutTR > 0) layers.push(`radial-gradient(circle at 100% 0%, transparent 0%, transparent ${cutTR}%, black ${cutTR + 35}%)`);
@@ -260,23 +288,21 @@ export default function Hero() {
         speed={55}
       />
 
-      {/* Live Tuner Floating UI Control (Disabled for production - kept in codebase for future tuning) */}
-      {false && (
-        <HeroTuner
-          settings={tunerSettings}
-          onUpdate={setTunerSettings}
-          onReset={() => {
-            setTunerSettings(DEFAULT_DUAL_SETTINGS);
-            try {
-              localStorage.setItem("hero_tuner_dual_settings", JSON.stringify(DEFAULT_DUAL_SETTINGS));
-            } catch {
-              // ignore
-            }
-          }}
-          activeTheme={currentTheme}
-          onThemeChange={handleThemeChange}
-        />
-      )}
+      {/* Live Tuner Floating UI Control */}
+      <HeroTuner
+        settings={tunerSettings}
+        onUpdate={setTunerSettings}
+        onReset={() => {
+          setTunerSettings(DEFAULT_DUAL_SETTINGS);
+          try {
+            localStorage.setItem("hero_tuner_dual_settings", JSON.stringify(DEFAULT_DUAL_SETTINGS));
+          } catch {
+            // ignore
+          }
+        }}
+        activeTheme={currentTheme}
+        onThemeChange={handleThemeChange}
+      />
     </section>
   );
 }

@@ -2,6 +2,119 @@
 
 ## [Unreleased]
 
+### Added — 2026-12-04
+
+**Time:** 2026-12-04 16:32 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Make Hero Portrait Studio Drawer Draggable Horizontally
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- The `Hero Portrait Studio` drawer was fixed to the right edge of the viewport, overlapping the right-side hero portrait while adjusting sliders and masking controls.
+
+**What changed (Exact Operational Solution):**
+- Made the `Hero Portrait Studio` drawer draggable horizontally along the X-axis by dragging its header bar (`⋮⋮ SEPARATE THEME CONTROLS / Hero Portrait Studio`), clamped within the viewport bounds (`20px` margin on each side), with double-click on the header resetting it back to its default right position.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Click `⚙️ Tune Hero`, grab the `Hero Portrait Studio` header bar (`⋮⋮`), and drag left or right to slide the drawer clear of the portrait. Double-click the header to snap back.
+
+**Technical Implementation (Tech Lead):**
+- Added `offsetX`, `isDragging`, `drawerRef`, `dragStateRef`, and `clampOffsetX` with window `pointermove`/`pointerup`/`resize` listeners in `src/Components/Home/HeroTuner.jsx`.
+- Positioned the drawer via inline `style={{ right: `${20 - offsetX}px` }}` so horizontal dragging does not conflict with Framer Motion `y`/`scale` entry/exit transforms or internal range inputs.
+- Verified production build (`npm run build`) and live CDP pointer drag (`Delta X: -450`, `Delta Y: 0`) with 0 page/network errors.
+
+**Files:**
+- `src/Components/Home/HeroTuner.jsx`
+
+**Impact:** route / UI
+
+
+### Added — 2026-12-04
+
+**Time:** 2026-12-04 15:28 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Add Bottom Fade and Four-Side Edge Hide Controls to Hero Portrait Studio
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- `HeroTuner` only offered Left, Right, and Top edge fades (with bottom fade hardcoded to 14%) and had no way to hard-hide or crop inward from any of the four sides before fading.
+
+**What changed (Exact Operational Solution):**
+- Added a **Bottom Fade** (`fadeBottom`, 0–60%) slider in Section 2 alongside Left, Right, and Top Fade (with Left Fade now starting at `0%`).
+- Added a dedicated **3. Edge Hide / Crop (% hidden)** section with **Hide Left**, **Hide Right**, **Hide Top**, and **Hide Bottom** sliders (0–50% each) for both Dark and Light theme tabs.
+- Updated `Hero.jsx`'s `dynamicMask` calculation to generate four independent directional edge masks so each side can be hidden inward and/or softly faded without affecting the opposite edge.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Click `⚙️ Tune Hero` in the bottom-right corner on `/` and scroll inside the **Hero Portrait Studio** drawer to **2. Edge Fades & Vignette Spread** (includes **Bottom Fade**) and **3. Edge Hide / Crop (% hidden)** (includes **Hide Left**, **Hide Right**, **Hide Top**, **Hide Bottom**).
+
+**Technical Implementation (Tech Lead):**
+- Extended `DEFAULT_DUAL_SETTINGS` in `src/Components/Home/HeroTuner.jsx` with `fadeBottom: 14`, `hideLeft: 0`, `hideRight: 0`, `hideTop: 0`, and `hideBottom: 0` for both `dark` and `light` themes.
+- Refactored `dynamicMask` in `src/Components/Home/Hero.jsx` to compose four separate directional `linear-gradient` layers via `addEdgeMask` intersected with the existing `maskComposite: "intersect"` / `WebkitMaskComposite: "source-in"`.
+- Verified production build (`npm run build`) and live CDP interaction at `1440x1080` confirming computed `maskImage` updates and 0 page/network errors.
+
+**Files:**
+- `src/Components/Home/HeroTuner.jsx`
+- `src/Components/Home/Hero.jsx`
+
+**Impact:** route / UI
+
+
+### Fixed — 2026-12-04
+
+**Time:** 2026-12-04 15:19 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Portal HeroTuner to Document Body to Fix Button Click Interception
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- The `⚙️ Tune Hero` floating button and drawer were rendered inside Hero's isolated stacking context (`relative isolate`), causing the following `#about` section to paint over the lower portion of the fixed button and intercept clicks everywhere except the top outer edge.
+
+**What changed (Exact Operational Solution):**
+- Wrapped `HeroTuner` in a React Portal (`createPortal(..., document.body)`) so its fixed toggle button and drawer sit outside the Hero stacking context, raised its layer to `z-[90]`, and added `cursor-pointer` to the toggle button.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Open `/` and click anywhere on the `⚙️ Tune Hero` floating button in the bottom-right corner to open the Hero Portrait Studio drawer.
+
+**Technical Implementation (Tech Lead):**
+- Imported `createPortal` from `react-dom` in `src/Components/Home/HeroTuner.jsx` and rendered the floating button and drawer into `document.body` at `z-[90]` (below `CommandPalette` at `z-[100]` and `CustomCursor` at `z-9999`).
+- Verified via headless Chrome CDP (`document.elementsFromPoint` and center mouse click) at `1440x900` and `1440x1080` that all 5 hit-test points hit the button and clicking the center opens `Hero Portrait Studio`.
+
+**Files:**
+- `src/Components/Home/HeroTuner.jsx`
+
+**Impact:** route / UI
+
+
+### Changed — 2026-12-04
+
+**Time:** 2026-12-04 15:15 (UTC+6)
+**Author:** Antigravity agent
+**Issue:** Re-Enable Floating Hero Portrait Tuner Studio for Interactive Configuration
+**Status:** Shipped to Prod
+
+**What happened (Problem & Friction):**
+- The interactive `HeroTuner` floating studio was gated behind `{false && (...)}` for production delivery, preventing live in-browser adjustments of the hero portrait's position, scale, corner cutouts, edge fades, and color treatment.
+
+**What changed (Exact Operational Solution):**
+- Re-enabled `<HeroTuner />` in `src/Components/Home/Hero.jsx`, restoring the bottom-right `⚙️ Tune Hero` floating pill and drawer with independent Dark and Light theme tabs, live sliders, and localStorage persistence.
+
+**UI & Screen Navigation:**
+- **Route:** `/`
+- **Where to See It:** Open `/` in the browser and click the floating `⚙️ Tune Hero` pill in the bottom-right corner to open the Hero Portrait Studio drawer.
+
+**Technical Implementation (Tech Lead):**
+- Removed the `{false && (...)}` guard wrapping `<HeroTuner />` in `src/Components/Home/Hero.jsx`.
+- Verified production build (`npm run build`) and live dev server (`http://localhost:5173/`) with `⚙️ Tune Hero` rendered and visible at `(1229, 845)` on a `1440x900` viewport.
+
+**Files:**
+- `src/Components/Home/Hero.jsx`
+
+**Impact:** route / UI
+
+
 ### Changed — 2026-11-28
 
 **Time:** 2026-11-28 12:14 (UTC+6)
